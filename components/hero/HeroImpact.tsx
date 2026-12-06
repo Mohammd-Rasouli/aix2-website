@@ -28,7 +28,17 @@ export function HeroImpact() {
                 <CountUp className={styles.fig} value={n} suffix="%" delay={1200 + i * 250} duration={900} />
                 <span className={styles.small}>{s.unit}</span>
               </p>
-              {s.kind === 'cut' ? (
+              {s.kind === 'share' ? (
+                <>
+                  {/* A share: the bar fills to the figure from an empty start. */}
+                  <div className={styles.track} aria-hidden="true" style={{ ['--share' as string]: `${n}%` }}>
+                    <span className={styles.solid} data-part="share">
+                      <span className={styles.dim} />
+                    </span>
+                  </div>
+                  <p className={styles.ba}>{s.caption}</p>
+                </>
+              ) : s.kind === 'cut' ? (
                 <>
                   <div className={styles.track} aria-hidden="true" style={{ ['--keep' as string]: `${100 - n}%` }}>
                     <span className={styles.solid} data-part="keep" />

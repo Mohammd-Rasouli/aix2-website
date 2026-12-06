@@ -75,9 +75,9 @@ export const talks: TalkContent[] = [
         id: 'the-case',
         name: 'The case in the talk',
         what: 'The same path, in one manufacturer',
-        title: 'Twelve weeks at an industrial manufacturer in Istanbul.',
-        body: 'An explosion-protected equipment maker. The whole path, from first connection to a forecast, took twelve weeks; the work then continued as a managed service.',
-        facts: ['IST-04', 'IST-05', 'IST-06', 'IST-09', 'IST-10', 'IST-19', 'IST-20'],
+        title: 'Twelve weeks at a global explosion-protected equipment manufacturer.',
+        body: 'An explosion-protected equipment maker with an R&D office in Germany and 1,035 employees. The whole path, from first connection to a forecast, took twelve weeks; the work then continued as a managed service.',
+        facts: ['NX-01', 'NX-02', 'IST-04', 'IST-05', 'IST-06', 'IST-09', 'IST-10', 'IST-19', 'IST-20'],
         items: [
           { n: '01', title: 'Collecting Data', copy: 'Twelve sources were read, including three years of paper forms.' },
           { n: '02', title: 'Mapping Processes and Data Flow', copy: 'The official order process existed in three variants, not one. 26% of engineering changes were agreed outside the change register.' },
@@ -148,7 +148,7 @@ export const talks: TalkContent[] = [
         title: 'Where to read more.',
         columns: 3,
         items: [
-          { tag: 'Case', title: 'Industrial manufacturer, Istanbul', copy: 'The full story, with the window and sample behind every number.', href: '/proof/industrial-manufacturer-istanbul' },
+          { tag: 'Case', title: 'Global explosion-protected equipment manufacturer', copy: 'The full story, with the window and sample behind every number.', href: '/proof/industrial-manufacturer-istanbul' },
           { tag: 'Industry', title: 'Manufacturing', copy: 'Where the method applies on the shop floor and in the order-to-delivery path.', href: '/industries/manufacturing' },
           { tag: 'Industry', title: 'Healthcare', copy: 'A second case shown in the talk: a teaching hospital’s inpatient diabetes care.', href: '/industries/healthcare' },
         ],

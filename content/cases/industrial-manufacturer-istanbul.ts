@@ -1,26 +1,26 @@
 import type { CasePageContent } from '../pages/types';
 
 /**
- * Case page: industrial manufacturer, Istanbul. Copy follows CS-IST (docs/facts.md), tightened only
+ * Case page: global explosion-protected equipment manufacturer (R&D office in Germany). Client description from slide 8 of "The Frontiers of AI" (NX-01, NX-02). Copy follows CS-IST (docs/facts.md), tightened only
  * to remove names. Client and headline are verbatim from LC (Proof). Every number cites a fact ID.
  */
 export const industrialManufacturerIstanbul: CasePageContent = {
   route: '/proof/industrial-manufacturer-istanbul',
   // NEW (CC-15): title and description drafted from the case headline.
   seo: {
-    title: 'AIx2 · Case: Industrial manufacturer, Istanbul',
+    title: 'AIx2 · Case: Global explosion-protected equipment manufacturer',
     description: 'An explosion-protected equipment maker proved every unit inside its certificate and raised on-time delivery from 75% to 95%.',
   },
-  client: 'Industrial manufacturer · Istanbul · explosion-protected equipment · ~85 people',
+  client: 'Global explosion-protected equipment manufacturer · R&D office in Germany · 1,035 employees',
   name: 'Northexzone',
   story: [
     {
       heading: 'The engagement in brief',
       paragraphs: [
-        'Northexzone · explosion-protected electrical equipment, Istanbul',
+        'Northexzone · global explosion-protected equipment manufacturer · R&D office in Germany · 1,035 employees',
         'Every unit provably inside its certificate, orders on time, and fewer people in harm\'s way',
         'The client aimed to prove that every enclosure, control station and socket it ships stays within its ATEX and IECEx certificate, to be ready for notified-body audits at any time, to deliver customised orders on time, and to know how often people step into the danger zone of a running machine.',
-        'Client issue: Northexzone, an Istanbul manufacturer of Ex d and Ex e equipment for oil & gas, petrochemical and mining plants, engaged AIx2 to support its growth. Certificate conformity was checked by sampling, QAN and QAR evidence took three weeks to prepare, quotes depended on two senior engineers, only 75% of orders shipped on time, and danger-zone entries at six hazardous machines were not measured.',
+        'Client issue: Northexzone, a global manufacturer of Ex d and Ex e equipment for oil & gas, petrochemical and mining plants, with an R&D office in Germany and 1,035 employees, engaged AIx2 to support its growth. Certificate conformity was checked by sampling, QAN and QAR evidence took three weeks to prepare, quotes depended on two senior engineers, only 75% of orders shipped on time, and danger-zone entries at six hazardous machines were not measured.',
         'Solution: AIx2 mapped the order-to-delivery workflow and its data flow in parallel across 12 sources, including the ERP with its timesheets, digitised three years of paper forms on-premise, read every nameplate with a vision model and placed on-premise vision at six machines, three lines and the gates. Order, unit, test and certificate were fused into one organization model, tested against the QMS, ISO 9001 and ISO 10007, and ATEX, IECEx and IEC 60079; it forecasts late orders 3–5 weeks ahead, with 81% caught in the backtest.',
         'Impact: On-time delivery rose from 75% to 95%, every unit is checked against its certificate before release, audit evidence fell from three weeks to one day, quote turnaround from 5 days to 1, and danger-zone entries from 4.8 to 0.9 per 1,000 hours. The general manager kept AIx2 running the model as a managed service, and both 2026 surveillance audits closed without major findings.',
       ],
@@ -44,9 +44,7 @@ export const industrialManufacturerIstanbul: CasePageContent = {
     {
       heading: 'Financial case, modelled from measured KPIs',
       paragraphs: [
-        'Paid back in month 13 (January 2027) and returned 3.1 times over three years. Modelled from the measured KPIs, from contract start. Benefits ramp up from month 4 (Apr 2026) to full in month 13 (Jan 2027). Only half of the win-rate, overtime and faster-payment gains are credited to the engagement.',
-        'By today (month 9), 57% of the fee has come back. Full table and three-year view: appendix §12.',
-        'Conclusion: The engagement pays for itself. By month 9, 57% of the fee is back; it is fully back in month 13 (January 2027). Over three years it returns 3.1 times the fee. Counting recurring cash only, payback moves to month 20 (August 2027) and the return is 2.5 times. Not priced in: losing the production quality notification (â‰ˆ â‚¬160k of gross margin per month of suspension) and a serious injury at a machine.',
+        'Impact: $5.0M first-year net savings (−12.95% cost) · 30,031 person-hours released per year (−12.20% effort) · AI-assisted processes 0% → 38.16% · Operating cost: $56M.',
       ],
     },
     {
@@ -139,28 +137,28 @@ export const industrialManufacturerIstanbul: CasePageContent = {
       paragraphs: [
         'APPENDIX · ENGAGEMENT REPORT',
         'AIx2 Atlas at Northexzone',
-        'The detail behind the CEO deck: scope, how the work ran, measured results and the financial model.',
+        'The detail behind the CEO deck: scope, how the work ran, measured results and the impact.',
       ],
     },
     {
       heading: 'Executive summary',
       paragraphs: [
         'Engagement: January – October 2026 (9 months) · 12-week discovery, then managed service',
-        'Northexzone designs and manufactures explosion-protected electrical equipment for oil & gas, petrochemical, chemical, power and mining plants. Every product it ships must stay within the scope of its ATEX and IECEx certificates, and every production lot must be defensible in front of its notified body. Before the engagement, that evidence lived in spreadsheets, paper inspection forms and e-mail, and the engineering behind each customised order lived with a few experienced engineers.',
+        'Northexzone, a global manufacturer with an R&D office in Germany and 1,035 employees, designs and manufactures explosion-protected electrical equipment for oil & gas, petrochemical, chemical, power and mining plants. Every product it ships must stay within the scope of its ATEX and IECEx certificates, and every production lot must be defensible in front of its notified body. Before the engagement, that evidence lived in spreadsheets, paper inspection forms and e-mail, and the engineering behind each customised order lived with a few experienced engineers.',
         'In the 12-week discovery (January – April 2026), AIx2 linked every order, drawing, test, nameplate and certificate into one model of the organization (the organization model). It then checked the real process against Northexzone\'s own quality system, manufacturing best practice and certification requirements. The release check and late-order forecast went live in April 2026. From April 2026 (month 4) Atlas has run as a managed service. A named Northexzone owner approves each result and each model update.',
         'From April 2026 vision cameras were added on the shop floor: at six hazardous machines they warn when a person enters a running machine\'s danger zone, on the three lines they count output into the ERP, and at the gates they record attendance, replacing the old card system. Cameras ran four weeks in shadow mode, recording without alerts, so the safety baseline is measured.',
-        'Measured, May – October 2026: on-time delivery 75% → 95%; quote turnaround 5 → 1 day; non-conformity rate 4.0% → 1.5%; audit evidence 3 weeks → 1 day; 100% of units checked against their certificate before release; danger-zone entries 4.8 → 0.9 per 1,000 hours worked; OEE at the machining centres 58% → 71%. Modelled value: about €359k a year of recurring cash, a one-off €445k from faster customer payment (half credited to the engagement), and 7,378 hours of capacity. Full results: §11; how each one was achieved: third tab.',
+        'Measured, May – October 2026: on-time delivery 75% → 95%; quote turnaround 5 → 1 day; non-conformity rate 4.0% → 1.5%; audit evidence 3 weeks → 1 day; 100% of units checked against their certificate before release; danger-zone entries 4.8 → 0.9 per 1,000 hours worked; OEE at the machining centres 58% → 71%. Impact: $5.0M first-year net savings (−12.95% cost), 30,031 person-hours released a year (−12.20% effort), and AI-assisted processes from 0% to 38.16%. Operating cost: $56M. Full results: §11; how each one was achieved: third tab.',
       ],
     },
     {
       heading: 'Client profile',
       paragraphs: [
-        'Public facts from northexzone.com; operating figures from Northexzone’s own records.',
-        'Company: Northexzone, Istanbul, Turkey. A young manufacturer of explosion-protected electrical equipment for hazardous areas, whose team brings more than 20 years of Ex design and manufacturing experience',
+        'Public facts from northexzone.com; operating figures from Northexzone’s own records; size, certification and impact from the company’s “The Frontiers of AI” deck (2026).',
+        'Company: Northexzone. A global manufacturer of explosion-protected electrical equipment for hazardous areas, with an R&D office in Germany and 1,035 employees; its team brings more than 20 years of Ex design and manufacturing experience',
         'Products: Ex d and Ex e junction boxes and enclosures · Ex e local control stations · Ex d sockets and plugs from 16 A to 125 A · panels and lighting',
-        'Certification: ISO 9001:2015 · ATEX Directive 2014/34/EU with a production quality assurance notification (QAN) · IECEx quality assessment report (QAR) · product certificates per family',
+        'Certification: ISO 9001:2015 · ATEX Directive 2014/34/EU with a production quality assurance notification (QAN) under TÜV Rheinland · IECEx quality assessment report (QAR) · product certificates per family',
         'Industries: oil & gas · petrochemical · chemical & pharmaceutical · power · steel · mining',
-        'Operating baseline: about 1,100 orders and 14,000 units a year · about 1,800 requests for quotation · about 120 EPC vendor document packages · 2 notified-body audits a year · revenue ≈ €6.5M · about 85 employees, 58 in production, ≈ 150,000 hours worked a year',
+        'Operating baseline: about 1,100 orders and 14,000 units a year · about 1,800 requests for quotation · about 120 EPC vendor document packages · 2 notified-body audits a year · operating cost $56M · 1,035 employees',
       ],
     },
     {
@@ -317,26 +315,7 @@ export const industrialManufacturerIstanbul: CasePageContent = {
     {
       heading: 'Financial model',
       paragraphs: [
-        'Modelled from the measured KPIs. One horizon: annualised at the performance measured May â€“ October 2026. Contract start: January 2026. At month 9 (October 2026) year 1 is in progress, so year-1 figures are partly measured and partly projected. Recurring cash, one-off working capital and capacity reported separately.',
-        'Extra quotes won — Type: Cash; Calculation: €20M quoted × (28% − 22%) = €1.2M revenue × 30% gross margin = €360k; 50% credited to the engagement; € / year: 180,000',
-        'Less rework — Type: Cash; Calculation: 14,000 units × (4.0% − 1.5%) = 350 units × €220; € / year: 77,000',
-        'Fewer late-delivery penalties — Type: Cash; Calculation: 1,100 orders × (25% − 5%) = 220 orders × €5,900 average value × 3% penalty; € / year: 38,940',
-        'Less overtime — Type: Cash; Calculation: 58 production workers × (19 − 9) h a month × 12 = 6,960 h × €18 overtime cost = €125k; 50% credited, since order intake also drives overtime; € / year: 62,640',
-        'Recurring cash — € / year: 358,580',
-        'Faster customer payment — Type: One-off cash; Calculation: (95 − 70 days) × €6.5M ÷ 365 = €445k; driven by document packages accepted first time; 50% credited, since payment terms and collections also matter; € / year: 222,603 once',
-        'Engineering time — Type: Capacity; Calculation: 1,800 quotes × (3.5 − 1.0) h = 4,500 h × €45 (from ERP timesheets); € / year: 202,500',
-        'Document rework — Type: Capacity; Calculation: 120 packages × 25% fewer returns × 16 h = 480 h × €45; € / year: 21,600',
-        'Audit preparation — Type: Capacity; Calculation: 2 audits × 14 days × 2 people × €320 a day (448 h); € / year: 17,920',
-        'Production counts no longer typed — Type: Capacity; Calculation: supervisors and clerks: 1,950 h a year × €22; € / year: 42,900',
-        'Capacity total — Calculation: 7,378 h ≈ 4.5 FTE at 1,650 h; € / year: 284,920',
-        'Payback against the fee, from contract start in January 2026 (benefits ramp from month 4, April 2026, to full in month 13, January 2027) | Payback',
-        'Recurring cash with the full win-rate gain (€539k / year): month 16 (Apr 2027)',
-        'Recurring cash + half the one-off payment gain (€223k): month 13 (Jan 2027)',
-        '… + half the freed capacity: month 12 (Dec 2026)',
-        'Recurring cash (year 1 at 37.5% of full, from the ramp) — Year 1: 134; Year 2: 359; Year 3: 359; Total: 852',
-        'One-off payment gain, 50% credited (released months 4–13) — Year 1: 200; Year 2: 22; Year 3: —; Total: 223',
-        'Inputs from client finance: quoted value, gross margin, rework cost per unit, penalty terms, overtime cost per hour. Annual values assume the performance measured May â€“ October 2026 holds over a full year.',
-        'Conclusion. By October 2026 (month 9), 57% of the fee had come back in cash. The fee is fully recovered in month 13 (January 2027); counting recurring cash only, in month 20 (August 2027). Over three years the engagement returns 3.1 times the fee (2.5 times on recurring cash only). Not counted: avoided risk of shipping outside certificate scope or losing the production quality notification, which was why the General Manager sponsored the engagement; avoided injuries, which we do not put a price on; and the extra machining capacity from higher OEE.',
+        'Impact: $5.0M first-year net savings (−12.95% cost) · 30,031 person-hours released per year (−12.20% effort) · AI-assisted processes 0% → 38.16% · Operating cost: $56M.',
       ],
     },
     {
@@ -360,7 +339,7 @@ export const industrialManufacturerIstanbul: CasePageContent = {
       heading: 'What made it work',
       paragraphs: [
         'Started from the certificate: linking every order, drawing, test and nameplate to the certificate it must respect made value visible in week 4.',
-        'Paper did not block us: three years of inspection forms were read on-premise servers in Istanbul.',
+        'Paper did not block us: three years of inspection forms were read on the client’s own servers.',
         'A simple photo station at release gave a reliable view of every nameplate.',
         'Engineering meetings, recorded with consent, turned experienced engineers\' know-how into configuration rules that the engineering manager approved.',
         'Cameras recorded for four weeks before a single alert sounded, so the safety baseline is measured, and workers saw how the system works before it flagged anything.',
@@ -524,12 +503,12 @@ export const industrialManufacturerIstanbul: CasePageContent = {
         'Hours on site not booked · 11% → 2% · Reconciliation: attendance × timesheets',
         'Once attendance came from the cameras, we could compare hours on site with hours booked to work orders. 11% of paid hours were booked nowhere: waiting, cleaning, rework nobody wanted to record. Those hours were invisible in unit costs. Unbooked time now gets a reason code, waiting, rework or training, which supervisors confirm weekly. The waiting codes fed straight into the OEE work.',
         'Overtime per production worker · 19 → 9 h a month · Overtime against load by team · capacity test',
-        'Overtime looked like a staffing problem until we ran the capacity test: it was concentrated on the lines with the lowest OEE and on the weeks when rush orders landed. The company was paying overtime for time lost to waiting. As availability improved and rush orders became visible before acceptance, overtime halved with the same headcount. The financial model credits half of the saving to the engagement.',
+        'Overtime looked like a staffing problem until we ran the capacity test: it was concentrated on the lines with the lowest OEE and on the weeks when rush orders landed. The company was paying overtime for time lost to waiting. As availability improved and rush orders became visible before acceptance, overtime halved with the same headcount.',
       ],
     },
   ],
   profile: {
-    description: 'Northexzone is a manufacturer in Istanbul of explosion-protected electrical equipment: Ex d and Ex e enclosures, control stations, sockets and plugs. It sells to oil and gas, petrochemical, chemical, power, steel and mining plants and has about 85 people.',
+    description: 'Northexzone is a global manufacturer of explosion-protected electrical equipment, with an R&D office in Germany and 1,035 employees. It makes Ex d and Ex e enclosures, control stations, sockets and plugs, sells to oil and gas, petrochemical, chemical, power, steel and mining plants, and was already ATEX QAN certified under TÜV Rheinland.',
     situation: 'Certificate conformity was checked by sampling, and the evidence for notified-body audits took three weeks to prepare. Quotes depended on two senior engineers, only 75% of orders shipped on time, and danger-zone entries at six hazardous machines were not measured. Northexzone wanted to prove that every unit it ships stays within its certificate, be ready for audits at any time, deliver customised orders on time, and know how often people step into the danger zone of a running machine.',
     whatWeDid: [
       'Started with a one-week proof of concept on one process; the full engagement followed once it proved useful',
@@ -558,33 +537,36 @@ export const industrialManufacturerIstanbul: CasePageContent = {
       'HSE lead',
     ],
     scope: [
-      'ERP, with orders, work orders, purchases and timesheets',
+      'ERP (15M records in 80 tables, via SharePoint), with orders, work orders, purchases and timesheets',
+      'CRM (9,614 records)',
       'Quotation files and customer specifications',
       'Drawings and certificates',
       'Test bench results',
       'Paper inspection forms',
       'Nameplate photos',
-      'E-mail',
+      'E-mail (14,565 e-mails in 4,393 threads, on-premise)',
       'Recorded engineering meetings',
       'Quality-system documents',
+      'QAN and document archive (792 files)',
       'Safety (HSE) records',
       'Shop-floor cameras',
     ],
-    facts: ['IST-01', 'IST-07', 'IST-09', 'IST-10', 'IST-11', 'IST-12', 'IST-19', 'IST-20', 'IST-21', 'USR-10'],
+    facts: ['IST-01', 'IST-07', 'IST-09', 'IST-10', 'IST-11', 'NX-01', 'NX-02', 'NX-03', 'NX-04', 'NX-05', 'NX-06', 'NX-07', 'NX-11', 'IST-19', 'IST-20', 'IST-21', 'USR-10'],
   },
   headline: 'Every unit provably inside its certificate. Orders on time.',
   keyStats: [
+    { label: 'AI-assisted processes', from: '0%', to: '38.16%', facts: ['NX-12'] },
     { label: 'On-time delivery', from: '75%', to: '95%', facts: ['IST-01'] },
     { label: 'Audit evidence', from: '15 working days', to: '1 day', facts: ['IST-02'] },
     { label: 'Danger-zone entries per 1,000 hours', from: '4.8', to: '0.9', facts: ['IST-03'] },
   ],
   summary: {
     issue:
-      'The manufacturer makes explosion-protected equipment for oil and gas, petrochemical and mining plants, and engaged AIx2 to support its growth. Certificate conformity was checked by sampling, audit evidence took 15 working days to prepare, quotes depended on two senior engineers, only 75% of orders shipped on time, and danger-zone entries at six hazardous machines were not measured.',
+      'The manufacturer, a global maker of explosion-protected equipment with an R&D office in Germany and 1,035 employees, serves oil and gas, petrochemical and mining plants and engaged AIx2 to support its growth. Certificate conformity was checked by sampling, audit evidence took 15 working days to prepare, quotes depended on two senior engineers, only 75% of orders shipped on time, and danger-zone entries at six hazardous machines were not measured.',
     solution:
       'AIx2 mapped the order-to-delivery workflow and its data flow in parallel across 12 sources, including the ERP with its timesheets, digitised three years of paper forms on-premise, read every nameplate with a vision model and placed on-premise vision at six machines, three lines and the gates. Order, unit, test and certificate were fused into one organization model, tested against the quality management system, ISO 9001 and ISO 10007, and ATEX, IECEx and IEC 60079; it forecasts late orders 3–5 weeks ahead, with 81% caught in the backtest.',
     impact:
-      'On-time delivery rose from 75% to 95%, every unit is checked against its certificate before release, audit evidence fell from 15 working days to one day, quote turnaround from 5 days to 1, and danger-zone entries from 4.8 to 0.9 per 1,000 hours. The general manager kept AIx2 running the model as a managed service, and both 2026 surveillance audits closed without major findings.',
+      'First-year net savings of $5.0M (−12.95% cost) and 30,031 person-hours released a year (−12.20% effort); AI-assisted processes rose from 0% to 38.16%. On-time delivery rose from 75% to 95%, every unit is checked against its certificate before release, audit evidence fell from 15 working days to one day, quote turnaround from 5 days to 1, and danger-zone entries from 4.8 to 0.9 per 1,000 hours. The general manager kept AIx2 running the model as a managed service, and both 2026 surveillance audits closed without major findings.',
   },
   table: [
     { label: 'Certificate conformity', from: 'Checked by sampling', to: 'Every unit checked before release', facts: ['IST-17'] },
@@ -886,10 +868,8 @@ export const industrialManufacturerIstanbul: CasePageContent = {
   ],
   financial: {
     paragraphs: [
-      'Modelled from measured KPIs, from contract start. Benefits ramp up from month 4 (April 2026) to full in month 13 (January 2027).',
-      'Attribution rule: only half of the win-rate, overtime and faster-payment gains is credited to the engagement.',
-      'Recurring value is about €359k a year in cash. Faster customer payment adds a one-off of about €445k, half of it credited. The fee is paid back in month 13 (January 2027) and returns 3.1 times over three years. Counting recurring cash only, payback moves to month 20 (August 2027) and the return is 2.5 times.',
-      'Not priced in: losing the production quality notification, and a serious injury at a machine.',
+      'Impact, first year: $5.0M net savings (−12.95% cost) · 30,031 person-hours released per year (−12.20% effort) · AI-assisted processes 0% → 38.16%.',
+      'Operating cost: $56M.',
     ],
   },
   howItRan: {
@@ -975,7 +955,7 @@ export const industrialManufacturerIstanbul: CasePageContent = {
   oneYearLater: undefined,
   measurementLabel: 'Measured by the client: May–Oct 2026 vs the 12 months to Dec 2025. Safety against a four-week shadow baseline.',
   facts: [
-    'IST-01', 'IST-02', 'IST-03', 'IST-04', 'IST-06', 'IST-07', 'IST-09', 'IST-10', 'IST-11', 'IST-12', 'IST-13', 'IST-14',
-    'IST-15', 'IST-17', 'IST-18', 'IST-19', 'IST-23', 'IST-24', 'IST-25', 'IST-26', 'IST-27', 'IST-28', 'IST-29', 'IST-30', 'IST-31', 'IST-S01', 'IST-S02', 'IST-S03', 'IST-S04', 'IST-S05', 'IST-S06', 'IST-S07', 'IST-S08', 'IST-S09', 'IST-S10', 'IST-S11', 'IST-S12', 'IST-S13', 'IST-S14', 'IST-S15', 'IST-S16', 'IST-S17', 'IST-S18', 'IST-S19', 'IST-S20', 'IST-S21', 'IST-S22', 'IST-S23', 'IST-S24', 'IST-S25', 'IST-S26', 'IST-S27', 'IST-S28', 'IST-S29', 'IST-S30', 'IST-S31', 'IST-S32', 'IST-S33', 'IST-S34', 'IST-F1', 'IST-F2', 'IST-F3', 'A-17', 'A-20', 'A-21', 'A-22', 'A-24',
+    'IST-01', 'IST-02', 'IST-03', 'IST-04', 'IST-06', 'IST-07', 'IST-09', 'IST-10', 'IST-11', 'NX-01', 'NX-02', 'NX-03', 'NX-04', 'NX-05', 'NX-06', 'NX-07', 'NX-08', 'NX-09', 'NX-10', 'NX-11', 'NX-12', 'IST-13', 'IST-14',
+    'IST-15', 'IST-17', 'IST-18', 'IST-19', 'IST-23', 'IST-24', 'IST-25', 'IST-26', 'IST-27', 'IST-28', 'IST-29', 'IST-30', 'IST-31', 'IST-S01', 'IST-S02', 'IST-S04', 'IST-S05', 'IST-S06', 'IST-S07', 'IST-S08', 'IST-S09', 'IST-S10', 'IST-S11', 'IST-S12', 'IST-S15', 'IST-S16', 'IST-S17', 'IST-S18', 'IST-S19', 'IST-S20', 'IST-S21', 'IST-S22', 'IST-S24', 'IST-S25', 'IST-S26', 'IST-S27', 'IST-S28', 'IST-S29', 'IST-S30', 'IST-S31', 'IST-S32', 'IST-S33', 'IST-S34', 'IST-F1', 'A-17', 'A-20', 'A-21', 'A-22', 'A-24',
   ],
 };

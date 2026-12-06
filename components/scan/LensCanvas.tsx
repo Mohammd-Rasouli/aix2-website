@@ -8,13 +8,11 @@
  * company, and the findings land one at a time.
  *
  * Every material in the scene shares one lens uniform (screen-space circle): built things
- * Geometry and lighting use native Three.js primitives to keep the canvas dependency-light.
  * show only inside it; the drawing dims inside it.
  */
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-// Use native Three.js geometry to avoid an optional drei dependency in the preview bundle.
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { Environment, Lightformer, RoundedBox } from '@react-three/drei';
 import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { BlendFunction, ToneMappingMode } from 'postprocessing';
 import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
@@ -89,30 +87,6 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const noRaycast = () => {};
-
-function RoundedBoxMesh({
-  args,
-  radius,
-  smoothness,
-  material,
-  position,
-  'position-y': positionY,
-}: {
-  args: [number, number, number];
-  radius: number;
-  smoothness: number;
-  material?: THREE.Material;
-  position?: [number, number, number];
-  'position-y'?: number;
-  raycast?: THREE.Object3D['raycast'];
-}) {
-  const geometry = useMemo(() => {
-    const roundedGeometry = new RoundedBoxGeometry(...args, smoothness, radius);
-    roundedGeometry.computeVertexNormals();
-    return roundedGeometry;
-  }, [args, radius, smoothness]);
-  return <mesh geometry={geometry} material={material} position={position} position-y={positionY} raycast={noRaycast} />;
-}
 
 const built = computeScene(BUILT);
 const drawn = computeScene({ ...DRAWN, extrude: 1 });
@@ -1012,11 +986,12 @@ function Scene({ hero, next, mid, frames, overlay, sides, onReady, phases }: Pro
     <>
       <Backdrop sky={P.sky} />
       <fog attach="fog" args={[P.fog, 60, 150]} />
-      <color attach="background" args={[P.env]} />
-      <ambientLight key={`ambient-${theme}`} intensity={light ? 0.28 : 0.4} color={light ? '#fff7e8' : '#ffe8c2'} />
-      <pointLight position={[0, 14, 4]} intensity={light ? 18 : 12} distance={70} color="#fff1dc" />
-      <pointLight position={[-16, 6, 8]} intensity={light ? 12 : 9} distance={55} color="#ffd9a6" />
-      <pointLight position={[18, 5, -6]} intensity={light ? 8 : 5} distance={55} color="#c9d4ff" />
+      <Environment key={`env-${theme}`} resolution={128} frames={1}>
+        <color attach="background" args={[P.env]} />
+        <Lightformer form="rect" intensity={2.2} color="#fff1dc" position={[0, 14, 4]} rotation-x={Math.PI / 2} scale={[24, 12, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#ffd9a6" position={[-16, 6, 8]} rotation-y={Math.PI / 2} scale={[14, 5, 1]} />
+        <Lightformer form="rect" intensity={0.8} color="#c9d4ff" position={[18, 5, -6]} rotation-y={-Math.PI / 2} scale={[14, 4, 1]} />
+      </Environment>
       <hemisphereLight key={`hemi-${theme}`} args={[light ? '#ffffff' : theme === 'brand' ? '#eaf3ff' : '#fff1dc', P.hemiGround, light ? 0.32 : 0.45]} />
       <directionalLight position={[-12, 18, 10]} intensity={light ? 2.6 : 2.2} color={light ? '#fffaf2' : theme === 'brand' ? '#f2f7ff' : '#ffeccf'} />
 
@@ -1051,7 +1026,7 @@ function Scene({ hero, next, mid, frames, overlay, sides, onReady, phases }: Pro
                   const sh = (b.h - gap * (n - 1)) / n;
                   return Array.from({ length: n }, (_, k) => (
                     <group key={k}>
-                      <RoundedBoxMesh args={[b.w, sh, b.d]} radius={Math.min(0.12, sh / 3)} smoothness={3} position-y={k * (sh + gap) + sh / 2} material={mat} raycast={noRaycast} />
+                      <RoundedBox args={[b.w, sh, b.d]} radius={Math.min(0.12, sh / 3)} smoothness={3} position-y={k * (sh + gap) + sh / 2} material={mat} raycast={noRaycast} />
                       {k < n - 1 && (
                         <mesh position-y={(k + 1) * (sh + gap) - gap / 2} material={mats.seam} raycast={noRaycast}>
                           <boxGeometry args={[b.w * 0.86, gap * 0.55, b.d * 0.86]} />
@@ -1060,17 +1035,17 @@ function Scene({ hero, next, mid, frames, overlay, sides, onReady, phases }: Pro
                     </group>
                   ));
                 })()}
-                <RoundedBoxMesh args={[Math.max(0.1, b.w - 0.3), 0.05, Math.max(0.1, b.d - 0.3)]} radius={0.02} smoothness={2} position-y={b.h + 0.012} material={mats.lidSys} raycast={noRaycast} />
+                <RoundedBox args={[Math.max(0.1, b.w - 0.3), 0.05, Math.max(0.1, b.d - 0.3)]} radius={0.02} smoothness={2} position-y={b.h + 0.012} material={mats.lidSys} raycast={noRaycast} />
               </>
             ) : id === 'register' ? (
               /* The change register: a gold tablet. */
-              <RoundedBoxMesh args={[b.w * 1.25, b.h * 0.55, b.d * 1.25]} radius={0.1} smoothness={4} position-y={(b.h * 0.55) / 2} material={mat} raycast={noRaycast} />
+              <RoundedBox args={[b.w * 1.25, b.h * 0.55, b.d * 1.25]} radius={0.1} smoothness={4} position-y={(b.h * 0.55) / 2} material={mat} raycast={noRaycast} />
             ) : (
               <>
                 {/* A team (or the vendor): a soft module with an inset top, on a thin plinth (CC-71). */}
-                <RoundedBoxMesh args={[b.w, b.h, b.d]} radius={Math.min(0.32, b.h / 3, b.w / 4)} smoothness={6} position-y={b.h / 2 + 0.06} material={mat} raycast={noRaycast} />
-                <RoundedBoxMesh args={[Math.max(0.1, b.w - 0.44), 0.04, Math.max(0.1, b.d - 0.44)]} radius={0.02} smoothness={2} position-y={b.h + 0.07} material={mats.lid} raycast={noRaycast} />
-                <RoundedBoxMesh args={[b.w + 0.22, 0.07, b.d + 0.22]} radius={0.035} smoothness={2} position-y={0.035} material={mats.plinth} raycast={noRaycast} />
+                <RoundedBox args={[b.w, b.h, b.d]} radius={Math.min(0.32, b.h / 3, b.w / 4)} smoothness={6} position-y={b.h / 2 + 0.06} material={mat} raycast={noRaycast} />
+                <RoundedBox args={[Math.max(0.1, b.w - 0.44), 0.04, Math.max(0.1, b.d - 0.44)]} radius={0.02} smoothness={2} position-y={b.h + 0.07} material={mats.lid} raycast={noRaycast} />
+                <RoundedBox args={[b.w + 0.22, 0.07, b.d + 0.22]} radius={0.035} smoothness={2} position-y={0.035} material={mats.plinth} raycast={noRaycast} />
               </>
             )}
             <mesh rotation-x={-Math.PI / 2} position={[0.25, 0.006, 0.3]} scale={[b.w * 1.7 + 0.6, b.d * 1.7 + 0.6, 1]} material={mats.shadow} raycast={noRaycast}>

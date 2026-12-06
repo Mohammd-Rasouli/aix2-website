@@ -32,11 +32,11 @@
   color: var(--ink);
 }
 
-/* Three measured cells. */
+/* Four measured cells (CC-87 added AI implementation). */
 .measures {
   grid-area: measures;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .measures {
@@ -120,6 +120,16 @@
   margin-left: 3px;
 }
 
+/* A share: an empty outlined track, gold to the figure (AI implementation). */
+.track:has(.solid[data-part='share']) {
+  border: 1px solid var(--b-line);
+  border-radius: 3px;
+}
+
+.solid[data-part='share'] {
+  flex: 0 0 var(--share);
+}
+
 .cut {
   position: relative;
   flex: 1;
@@ -135,7 +145,9 @@
 .cut::before,
 .cut::after,
 .solid[data-part='add']::before,
-.solid[data-part='add']::after {
+.solid[data-part='add']::after,
+.solid[data-part='share']::before,
+.solid[data-part='share']::after {
   content: '';
   position: absolute;
   bottom: 100%;
@@ -145,12 +157,14 @@
 }
 
 .cut::before,
-.solid[data-part='add']::before {
+.solid[data-part='add']::before,
+.solid[data-part='share']::before {
   left: -1px;
 }
 
 .cut::after,
-.solid[data-part='add']::after {
+.solid[data-part='add']::after,
+.solid[data-part='share']::after {
   right: -1px;
 }
 
@@ -317,7 +331,9 @@
   .intro {
     max-width: none;
   }
-
+  .measures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 599px) {
@@ -339,5 +355,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .ba {
     animation: appear 0.5s ease calc(2300ms + var(--t, 0ms)) both;
+  }
+}
+
+/* The share fills from empty as the figure counts up. */
+@media (prefers-reduced-motion: no-preference) {
+  .solid[data-part='share'] {
+    animation: draw 0.9s var(--ease-out-quint) calc(600ms + var(--t, 0ms)) both;
+    transform-origin: left center;
   }
 }

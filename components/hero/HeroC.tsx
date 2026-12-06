@@ -5,9 +5,10 @@ import { ProofStat } from '@/components/ProofStat';
 import { HeroImpact } from './HeroImpact';
 import styles from './HeroC.module.css';
 
-/** Built is set solid, drawn as an outline. The words are LC's, unchanged. */
+/** The first clause is set solid (as built), the second as an outline: "not as drawn" or, since CC-85, "and transform with AI". */
 function splitHeadline(text: string) {
-  const i = text.indexOf('not as drawn');
+  let i = text.indexOf('not as drawn');
+  if (i < 0) i = text.indexOf('and transform');
   return i < 0 ? { built: text, drawn: '' } : { built: text.slice(0, i).trimEnd(), drawn: text.slice(i) };
 }
 
@@ -36,10 +37,25 @@ export function HeroC() {
         {/* The first screen, exactly one window tall: headline and doors above, the title block at its foot (CC-76). */}
         <div className={styles.first}>
         <div className={styles.lead}>
-          <p className={styles.eyebrow}>{hero.eyebrow}</p>
+          {/* CC-84: the offer, then where it comes from and who stands behind it; "expert support" opens Consultancy. */}
+          <p className={styles.eyebrow}>
+            <span className={styles.offer}>{hero.eyebrow}</span>{' '}
+            {hero.eyebrowSub && (
+              <span className={styles.via}>
+                {hero.eyebrowSub}{' '}
+                {hero.eyebrowAccent && (
+                  <a className={styles.expert} href={hero.eyebrowAccent.href}>
+                    {hero.eyebrowAccent.label}
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                )}
+              </span>
+            )}
+          </p>
           <h1 id="hero-title" className={styles.title}>
             <span className={styles.built}>{h.built.replace('as built', 'as built')}</span>{' '}
-            <span className={styles.drawn}>{h.drawn.replace('as drawn', 'as drawn')}</span>
+            {/* "not as drawn" is drawn as an outline; "and transform with AI" is the promise, set solid in the accent. */}
+            <span className={h.drawn.startsWith('not as drawn') ? styles.drawn : styles.promise}>{h.drawn.replace('as drawn', 'as drawn')}</span>
           </h1>
         </div>
         <div className={styles.act}>

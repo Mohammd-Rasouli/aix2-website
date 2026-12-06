@@ -48,7 +48,7 @@ export const howItWorks: PageContent = {
         {
           n: '04',
           title: 'Optimal Design',
-          copy: 'We match each part of your business to documented best-practice models and design the target processes, controls and approval gates. Your leadership decides.',
+          copy: 'We match each part of your business to documented best-practice models and design the target processes, data supply chain and positions, including AI agents. Your leadership decides.',
           tag: 'Target design, a control specification per finding and a 90-day plan',
         },
         {

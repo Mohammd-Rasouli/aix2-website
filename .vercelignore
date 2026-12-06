@@ -1,0 +1,15 @@
+# Uploaded to Vercel: only what the site needs to build. The company's source material, planning
+# documents, scratch work and deliverables stay on this machine.
+node_modules
+.next
+.work
+deliver
+deliver.rar
+docs
+inputs
+.claude
+*.md
+!README.md
+START_PROMPT.txt
+tsconfig.tsbuildinfo
+.env*

@@ -13,3 +13,14 @@ docs/handoff/transcripts/
 .env*
 .DS_Store
 Thumbs.db
+
+# Company source material, planning documents, deliverables and assistant notes stay on this machine;
+# the repository holds only the website's code (2026-11-03).
+inputs/
+docs/
+deliver/
+deliver.rar
+.claude/
+BRIEF.md
+CLAUDE.md
+START_PROMPT.txt

@@ -98,7 +98,7 @@ export interface CaseProfile {
 export interface CasePageContent {
   route: string;
   seo: { title: string; description: string };
-  /** Anonymous description, e.g. "Industrial manufacturer · Istanbul · explosion-protected equipment · ~85 people". */
+  /** Client description, e.g. "Global explosion-protected equipment manufacturer · R&D office in Germany · 1,035 employees". */
   client: string;
   /** Company name (allowed since 2026-10-30, user's decision; never people's names). */
   name?: string;

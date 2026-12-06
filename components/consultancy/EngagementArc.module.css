@@ -1,0 +1,189 @@
+.wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  align-self: center;
+}
+
+.stage {
+  padding: clamp(16px, 2vw, 28px);
+  border: var(--hairline) solid var(--edge-strong);
+  border-radius: var(--radius-l);
+  background: var(--surface-tile, var(--ground-raised));
+  box-shadow: var(--shadow-1);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.who {
+  font-size: 17px;
+  font-weight: 500;
+  fill: var(--ink-2);
+}
+
+.whoRule {
+  stroke: var(--brand, var(--gold));
+  stroke-width: 2;
+}
+
+.link line {
+  stroke: var(--line-soft);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+}
+
+.link circle {
+  fill: var(--plan);
+}
+
+.band {
+  fill: var(--ground-sunk);
+  stroke: var(--edge-strong);
+}
+
+.flow {
+  fill: var(--plan);
+  opacity: 0.55;
+}
+
+.bandLabel {
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--ground-sunk);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.wash {
+  stroke: none;
+}
+
+.line {
+  fill: none;
+  stroke: var(--plan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node circle {
+  fill: var(--ground);
+  stroke: var(--plan);
+  stroke-width: 2;
+}
+
+.node text {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--plan);
+}
+
+.node .label {
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.end path {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.endLabel {
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+/* Phones: the drawing is too small for its labels, so the phases read as a list beneath. */
+.legend {
+  display: none;
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: var(--step-small);
+  color: var(--ink);
+}
+
+.legend li + li {
+  margin-top: 4px;
+}
+
+.legendEnd {
+  font-weight: 600;
+}
+
+@media (max-width: 699px) {
+  .node .label,
+  .endLabel,
+  .who,
+  .whoRule {
+    display: none;
+  }
+  .legend {
+    display: block;
+  }
+}
+
+/* Motion: the line draws, the phases arrive in order, records move through the band. */
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.6s var(--ease-out-quint) 200ms forwards;
+  }
+  .node,
+  .link {
+    opacity: 0;
+    animation: arrive var(--dur-slow) var(--ease-out-quint) forwards;
+  }
+  .wash {
+    opacity: 0;
+    animation: arrive 1.2s var(--ease-out-quint) 900ms forwards;
+  }
+  .end {
+    opacity: 0;
+    animation: arrive var(--dur-slow) var(--ease-out-quint) 1.5s forwards;
+  }
+  .flow {
+    animation: flow 9s linear infinite;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(-156px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

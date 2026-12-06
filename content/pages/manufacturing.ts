@@ -2,8 +2,8 @@ import type { PageContent } from './types';
 
 /**
  * Industry page: manufacturing. Source: the user's Plug and Play Summit slides 6 and 7 (supplied 2026-10-30;
- * transcript in inputs/company/Industries/slides-6-7-transcribed.md). Case in point = the Istanbul case
- * (Northexzone). "$10.7–11.3M saved a year" is shown at the user's decision (OQ-40, 2026-10-30). Client logos at the user's request. New lines: CC-38.
+ * transcript in inputs/company/Industries/slides-6-7-transcribed.md). Case in point = the Northexzone case (global explosion-protected
+ * equipment manufacturer, R&D office in Germany). Headline figure from slide 8 of "The Frontiers of AI" (2026-12-06): $5.0M first-year net savings (NX-09), replacing $10.7–11.3M (MF-05, OQ-40). Client logos at the user's request. New lines: CC-38.
  */
 export const manufacturing: PageContent = {
   route: '/industries/manufacturing',
@@ -67,10 +67,10 @@ export const manufacturing: PageContent = {
       type: 'stats',
       id: 'case',
       name: 'Case in point',
-      what: 'Explosion-protected equipment manufacturer, Istanbul',
-      title: '$10.7–11.3M saved a year.',
-      body: 'Results at month 12. On time, every unit audit-ready, safer floors.',
-      facts: ['MF-05', 'IST-01', 'IST-02', 'IST-03'],
+      what: 'Global explosion-protected equipment manufacturer · R&D office in Germany · 1,035 employees',
+      title: '$5.0M net savings in the first year.',
+      body: '12.95% lower cost and 30,031 person-hours released a year. Operating cost: $56M. On time, every unit audit-ready, safer floors.',
+      facts: ['NX-01', 'NX-02', 'NX-09', 'NX-10', 'NX-11', 'IST-01', 'IST-02', 'IST-03'],
       items: [
         { figure: '75% → 95%', text: 'on-time delivery', source: 'Measured by the client: May–Oct 2026 vs the 12 months to Dec 2025', facts: ['IST-01'] },
         { figure: '3 weeks → 1 day', text: 'audit evidence prep', source: 'Measured by the client', facts: ['IST-02'] },

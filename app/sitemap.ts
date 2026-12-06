@@ -1,3 +1,6 @@
+// Pre-rendered at build time (also lets AIX2_STATIC=1 export the whole site as files).
+export const dynamic = 'force-static';
+
 import type { MetadataRoute } from 'next';
 import { site } from '@/content/site';
 
@@ -12,6 +15,7 @@ const routes = [
   '/investors',
   '/how-it-works',
   '/paradigm',
+  '/consultancy',
   '/industries/healthcare',
   '/industries/pharma',
   '/industries/manufacturing',

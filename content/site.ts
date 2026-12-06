@@ -6,12 +6,13 @@ export const site: SiteContent = {
   locale: 'en-US',
   dir: 'ltr',
   seo: {
-    title: 'AIx2 - Operational Diligence and Transformation in the Age of AI',
+    // CC-83 (user, 2026-11-13): the search result names diligence AND transformation, including AI transformation.
+    title: 'AIx2 · Operational diligence and transformation, from as-built data',
     description:
-      'AIx2 provides operators and investors with operational diligence and transformation including AI transformation, from actual data as-built.',
-    shareTitle: 'AIx2 - Operational Diligence and Transformation in the Age of AI',
+      'AIx2 provides operators and investors with operational diligence and transformation, including AI transformation, from their actual, as-built data.',
+    shareTitle: 'See your enterprise as built, and transform with AI.',
     shareDescription:
-      'AIx2 provides operators and investors with operational diligence and transformation including AI transformation, from actual data as-built.',
+      'Operational diligence and transformation, including AI transformation, from a company’s own data, with expert support until the change holds.',
   },
   announcement: {
     label: 'Watch the latest Stanford AI & Investment session',
@@ -28,8 +29,8 @@ export const site: SiteContent = {
     { label: 'For companies', href: '/companies', hasMenu: true },
     { label: 'For investors', href: '/investors', hasMenu: true },
     { label: 'How it works', href: '/how-it-works', hasMenu: true },
-    { label: 'Customers', href: '/proof', hasMenu: false },
     { label: 'Consultancy', href: '/consultancy', hasMenu: true },
+    { label: 'Customers', href: '/proof', hasMenu: false },
     { label: 'Insights', href: '/insights', hasMenu: true },
     { label: 'Company', href: '/company/team', hasMenu: true },
   ],
@@ -163,33 +164,33 @@ export const menus: MegaMenu[] = [
       },
     ],
   },
-  { id: 'proof', label: 'Customers', href: '/proof', columns: [] },
   {
+    // CC-82 (user, 2026-11-13): AIx2 is also a full consultancy, beyond the software. Atlas stays the main way in.
     id: 'consultancy',
     label: 'Consultancy',
     href: '/consultancy',
-    summary:
-      'When you need more than software: strategy design, transformation including AI transformation, and implementation, by strategy consultants and PhD engineers who stay until it holds.',
+    summary: 'When you need more than software: strategy design, transformation including AI transformation, and implementation, by strategy consultants and PhD engineers who stay until it holds.',
     columns: [
       {
         title: 'What we do',
         items: [
-          { label: 'Strategy design', href: '/consultancy#strategy-design' },
-          { label: 'AI transformation', href: '/consultancy#ai-transformation' },
-          { label: 'Operating model and organization', href: '/consultancy#operating-model-and-organization' },
-          { label: 'Implementation and transformation office', href: '/consultancy#implementation-and-transformation-office' },
+          { label: 'Strategy design', href: '/consultancy#services' },
+          { label: 'AI transformation', href: '/consultancy#services' },
+          { label: 'Operating model and organization', href: '/consultancy#services' },
+          { label: 'Implementation and transformation office', href: '/consultancy#services' },
         ],
       },
       {
         title: 'Working with us',
         items: [
-          { label: 'Who you work with', href: '/consultancy#people-title' },
+          { label: 'Who you work with', href: '/consultancy#who-you-work-with' },
           { label: 'How an engagement runs', href: '/consultancy#engagement' },
-          { label: 'Atlas or the full consultancy', href: '/consultancy#compare-title' },
+          { label: 'Atlas or the full consultancy', href: '/consultancy#two-ways' },
         ],
       },
     ],
   },
+  { id: 'proof', label: 'Customers', href: '/proof', columns: [] },
   {
     id: 'insights',
     label: 'Insights',
@@ -215,6 +216,7 @@ export const footer: FooterContent = {
     { label: 'For companies', href: '/companies' },
     { label: 'For investors', href: '/investors' },
     { label: 'How it works', href: '/how-it-works' },
+    { label: 'Consultancy', href: '/consultancy' },
     { label: 'Customers', href: '/proof' },
     { label: 'Insights', href: '/insights' },
     { label: 'Company', href: '/company/team' },

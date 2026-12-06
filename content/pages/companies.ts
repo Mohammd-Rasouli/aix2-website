@@ -41,7 +41,7 @@ export const companies: PageContent = {
       columns: 2,
       facts: ['CAN-07'],
       items: [
-        { title: 'Industrial manufacturer · Istanbul', copy: 'Every unit provably inside its certificate. Orders on time.', href: '/proof/industrial-manufacturer-istanbul' },
+        { title: 'Global explosion-protected equipment manufacturer', copy: 'Every unit provably inside its certificate. Orders on time.', href: '/proof/industrial-manufacturer-istanbul' },
         { title: 'Technology reseller and IoT designer · Frankfurt', copy: 'Export risk screened before every quote. Rebates protected.', href: '/proof/technology-reseller-frankfurt' },
         { title: 'IT and managed-services network · Canada · 42 locations', copy: 'From assumed to proven, across 42 locations.', href: '/proof/it-network-canada' },
       ],

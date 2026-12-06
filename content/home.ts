@@ -11,11 +11,15 @@ const IST_MEASURED = 'Measured by the client: May–Oct 2026 vs the 12 months to
 const FRA_MEASURED = 'Measured by the client’s finance lead: Mar–Sep 2026 vs the 12 months to Nov 2025.';
 
 export const hero: HeroContent = {
-  eyebrow: 'Due diligence and transformation, from a company’s own data',
-  headline: 'See the company as built, not as drawn.',
+  // CC-84 (user, 2026-11-13): the wider offer, and the expert support behind it, linked to Consultancy.
+  // CC-85 (user, 2026-12-06).
+  eyebrow: 'Operational due diligence and AI transformation',
+  eyebrowSub: 'from a company’s actual data, with',
+  eyebrowAccent: { label: 'expert support', href: '/consultancy' },
+  headline: 'See your enterprise as built, and transform with AI.',
   subhead:
-    // CC-78: the user's sentence (2026-11-02), verbatim.
-    'We map how a company really runs — systems, spreadsheets, paper and the shop floor — Then we analyze the gap and design the change in the age of AI, and stay until it holds.',
+    // CC-84: CC-78 (the user's sentence) widened to the consultancy, 2026-11-13.
+    'We map how a company really runs: systems, spreadsheets, paper and the shop floor. Then our engineers and strategy consultants find the gaps, design the change, including AI transformation, and stay with you until it holds.',
   doors: [
     { id: 'company', label: 'I run a company', href: '/companies' },
     { id: 'investor', label: 'I invest in companies', href: '/investors' },
@@ -30,7 +34,7 @@ export const hero: HeroContent = {
       delta: 1,
       figure: { value: 3 },
       text: '3 variants of one official order route',
-      foundAt: 'Industrial manufacturer, Istanbul',
+      foundAt: 'Global explosion-protected equipment manufacturer',
       facts: ['IST-05'],
     },
     {
@@ -38,7 +42,7 @@ export const hero: HeroContent = {
       delta: 2,
       figure: { value: 26, suffix: '%' },
       text: '26% of engineering changes agreed outside the change register',
-      foundAt: 'Industrial manufacturer, Istanbul',
+      foundAt: 'Global explosion-protected equipment manufacturer',
       facts: ['IST-06'],
     },
     {
@@ -94,20 +98,20 @@ export const hero: HeroContent = {
     {
       id: 'map',
       kicker: 'Step 2 of 5 · Mapping Processes and Data Flow',
-      title: 'We rebuild the company as built.',
-      line: 'Each block is a team, a system or a supplier. The lit lines are the routes work and data really take between them.',
+      title: 'We build the company as-built view.',
+      line: 'We build five views from actual data: data supply chain, processes, positions, employees and strategy.',
     },
     {
       id: 'finding',
       kicker: 'Step 3 of 5 · Gap Analysis',
-      title: 'Red lines: where the two versions differ.',
+      title: 'Red lines: where the as-built differs from the design or best practice.',
       line: 'Each red mark is a finding, with a count, an owner and the evidence.',
     },
     {
       id: 'design',
       kicker: 'Step 4 of 5 · Optimal Design',
-      title: 'We design the fix for each red line.',
-      line: 'Target processes, controls and approval gates, matched to best practice. Your leadership decides.',
+      title: 'We design optimal practice, with AI use cases.',
+      line: 'Target processes, data supply chain and positions, including AI agents. Your leadership decides.',
     },
     {
       id: 'live',
@@ -125,14 +129,14 @@ export const hero: HeroContent = {
       { id: 'finding', term: 'Red line', text: 'a finding: where the two differ' },
     ],
   },
-  // LC hero proof bar. Stat 2 is LC's fallback (Audit evidence, Istanbul): the Europe case was removed (user, 2026-10-30).
+  // LC hero proof bar. Stat 2 is LC's fallback (Audit evidence, Northexzone): the Europe case was removed (user, 2026-10-30).
   proof: [
     {
       id: 'on-time',
       label: 'On-time delivery',
       from: { value: 75, suffix: '%' },
       to: { value: 95, suffix: '%' },
-      client: 'Industrial manufacturer, Istanbul',
+      client: 'Global explosion-protected equipment manufacturer',
       measurement: IST_MEASURED,
       visual: 'gain',
       facts: ['IST-01'],
@@ -142,7 +146,7 @@ export const hero: HeroContent = {
       label: 'Audit evidence',
       from: { value: 15, suffix: ' working days' }, // word units are set smaller (CC-02)
       to: { value: 1, suffix: ' day' },
-      client: 'Industrial manufacturer, Istanbul',
+      client: 'Global explosion-protected equipment manufacturer',
       measurement: IST_MEASURED,
       visual: 'collapse',
       facts: ['IST-02'],
@@ -172,7 +176,7 @@ export const redLines: RedLinesContent = {
       delta: 1,
       title: 'One official process. Three real ones.',
       line: 'The documented order route ran in three variants, and most lateness was waiting, not work.',
-      foundAt: 'Industrial manufacturer, Istanbul',
+      foundAt: 'Global explosion-protected equipment manufacturer',
       figure: { value: 3 },
       fragment: 'variants',
       facts: ['IST-05', 'IST-08'],
@@ -182,7 +186,7 @@ export const redLines: RedLinesContent = {
       delta: 2,
       title: 'Decisions that never reach a system.',
       line: '26% of engineering changes were agreed outside the change register.', // LC fallback (Europe case removed)
-      foundAt: 'Industrial manufacturer, Istanbul',
+      foundAt: 'Global explosion-protected equipment manufacturer',
       figure: { value: 26, suffix: '%' },
       fragment: 'offSystem',
       facts: ['IST-06'],
@@ -202,7 +206,7 @@ export const redLines: RedLinesContent = {
       delta: 4,
       title: 'Know-how in two heads.',
       line: '78% of technical quote requests could only be answered by two senior engineers.',
-      foundAt: 'Industrial manufacturer, Istanbul',
+      foundAt: 'Global explosion-protected equipment manufacturer',
       figure: { value: 78, suffix: '%' },
       fragment: 'twoHeads',
       facts: ['IST-07'],
@@ -222,7 +226,7 @@ export const redLines: RedLinesContent = {
       delta: 6,
       title: 'Evidence that takes weeks.',
       line: 'Each certification audit took three weeks of evidence-gathering.', // CC-04
-      foundAt: 'Industrial manufacturer, Istanbul',
+      foundAt: 'Global explosion-protected equipment manufacturer',
       figure: { value: 3, suffix: ' weeks' },
       fragment: 'weeks',
       facts: ['IST-02'],
@@ -276,7 +280,7 @@ export const findingExample: FindingContent = {
  * Keys are the sheet ids in content/site.ts.
  */
 export const framing: Record<string, SectionFraming> = {
-  hero: { name: 'As built, not as drawn', what: 'Due diligence and transformation, from a company’s own data', question: 'What do they do, and is it for me?' },
+  hero: { name: 'As built, not as drawn', what: 'Operational due diligence and AI transformation, from a company’s actual data', question: 'What do they do, and is it for me?' },
   start: { name: 'Start where you are', what: 'Where to begin, for your role and your goal', question: 'Where do I start, in my situation?' },
   'red-lines': {
     name: 'Red lines',
@@ -315,10 +319,10 @@ export const trackRecord = {
   countries: 'Engagements in Germany, Turkey, Canada and the United States.',
   clients: [
     {
-      place: 'Istanbul',
-      who: 'Industrial manufacturer · explosion-protected equipment · ~85 people',
+      place: 'Global · R&D in Germany',
+      who: 'Global explosion-protected equipment manufacturer · R&D office in Germany · 1,035 employees',
       headline: 'Every unit provably inside its certificate. Orders on time.',
-      facts: ['IST-12'],
+      facts: ['NX-01', 'NX-02'],
     },
     {
       place: 'Frankfurt',
@@ -384,8 +388,7 @@ export const steps = {
     {
       n: '04',
       title: 'Optimal Design',
-      copy: 'We match each part of your business to documented best-practice models and design the target processes, controls and approval gates. Your leadership decides.',
-      tag: 'Two starting points: as built, or from your documents.',
+      copy: 'We match each part of your business to documented best-practice models and design the target processes, data supply chain and positions, including AI agents. Your leadership decides.',
     },
     {
       n: '05',
@@ -436,18 +439,18 @@ export const cases: CaseContent[] = [
   {
     id: 'istanbul',
     name: 'Northexzone',
-    client: 'Industrial manufacturer · Istanbul · explosion-protected equipment · ~85 people',
+    client: 'Global explosion-protected equipment manufacturer · R&D office in Germany · 1,035 employees',
     headline: 'Every unit provably inside its certificate. Orders on time.',
     stats: [
+      { label: 'AI-assisted processes', from: '0%', to: '38%' },
       { label: 'On-time delivery', from: '75%', to: '95%' },
       { label: 'Audit evidence', from: '15 working days', to: '1 day' },
       { label: 'Danger-zone entries per 1,000 hours', from: '4.8', to: '0.9' },
-      { label: 'Major audit findings', from: '3', to: '0' },
     ],
     how: '12 sources, three years of paper forms and vision at six machines, all on the client’s own servers. Kept as a managed service.',
     label: 'Measured by the client: May–Oct 2026 vs the 12 months to Dec 2025. Safety against a four-week shadow baseline.',
     href: '/proof/industrial-manufacturer-istanbul',
-    facts: ['IST-01', 'IST-02', 'IST-03', 'IST-04', 'IST-09', 'IST-10', 'IST-11'],
+    facts: ['NX-01', 'NX-02', 'NX-12', 'IST-01', 'IST-02', 'IST-03', 'IST-04', 'IST-09', 'IST-10', 'IST-11'],
   },
   {
     id: 'mirr-oils',
@@ -623,7 +626,7 @@ export const selector = {
       headline: 'Management presentations tell one story. The systems tell another.',
       start: 'We run a read-only diligence of the target’s processes and data: variants, controls, red flags and real cost-to-serve, each with a count and an owner.',
       proof: 'Nearly one in four PE deals runs into risks that due diligence did not identify (EY, 2025).',
-      button: { label: 'Talk to us about a deal', href: 'https://calendar.app.google/NFXFr2FhHQkvWNMM6' },
+      button: { label: 'Talk to us about a deal', href: '/contact?topic=deal' },
       facts: ['M-03'],
     },
     'build one baseline across a portfolio': {
@@ -725,7 +728,7 @@ export const audiences = {
         'Value creation: one comparable baseline across every portfolio company',
         'Exit: an equity story buyers can verify',
       ],
-      button: { label: 'Talk to us about a deal', href: 'https://calendar.app.google/NFXFr2FhHQkvWNMM6' },
+      button: { label: 'Talk to us about a deal', href: '/investors' },
     },
     {
       id: 'partners',
@@ -1022,11 +1025,13 @@ export const landing = {
       { prefix: 'up to', figure: '87%', text: 'process time saved', what: 'Process time', unit: 'saved', kind: 'cut' as const, caption: 'From 100% of the original time to as little as 13%.' },
       { prefix: 'up to', figure: '93%', text: 'process costs saved', what: 'Process costs', unit: 'saved', kind: 'cut' as const, caption: 'From 100% of the original cost to as little as 7%.' },
       { prefix: '', figure: '28%', text: 'higher strategy alignment', what: 'Strategy alignment', unit: 'higher', kind: 'add' as const, caption: 'From a baseline of 100 to 128.' },
+      // CC-87 (user, 2026-12-06): the AI implementation box. 38.16% from Northexzone (NX-12), shown rounded.
+      { prefix: '', figure: '38%', text: 'of processes AI-assisted', what: 'AI implementation', unit: 'AI-assisted', kind: 'share' as const, caption: 'Processes AI-assisted, from 0% to 38%, at one manufacturer.' },
     ],
     // CC-62 (user, 2026-11-02): the third box.
     notes: ['From actual data, as built', 'With live quality monitoring and assurance', 'Complete AI readiness and data governance strategy bottom-up from your day to day processes'],
     source: 'Across AIx2 client engagements',
-    facts: ['USR-07'],
+    facts: ['USR-07', 'NX-12'],
   },
   series: {
     name: 'Stanford sessions',

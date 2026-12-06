@@ -23,3 +23,4 @@ export { podcastDerivative } from './insights-derivative';
 export { essayAiPlatforms } from './insights-essay';
 export { guideChatgptVsVertical } from './insights-guide';
 export { goalPages } from './goals';
+export { consultancy } from './consultancy';

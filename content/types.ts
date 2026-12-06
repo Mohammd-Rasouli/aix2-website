@@ -66,6 +66,9 @@ export interface HeroContent {
   storyTitle?: string;
   story: { id: string; kicker: string; title: string; line: string }[];
   eyebrow: string;
+  /** The rest of the line over the headline, and its highlighted end (CC-84): "from as-built data, with" + "expert support". */
+  eyebrowSub?: string;
+  eyebrowAccent?: LinkItem;
   headline: string;
   subhead: string;
   doors: [DoorContent, DoorContent];

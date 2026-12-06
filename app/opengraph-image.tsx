@@ -1,9 +1,12 @@
+// Pre-rendered at build time (also lets AIX2_STATIC=1 export the whole site as files).
+export const dynamic = 'force-static';
+
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { MARK_PATH, MARK_VIEWBOX } from '@/components/Logo';
 
-export const alt = 'AIx2: See the company as built, not as drawn.';
+export const alt = 'AIx2: See your enterprise as built, and transform with AI.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -48,11 +51,11 @@ export default async function Image() {
               fontWeight: 600,
             }}
           >
-            <div style={{ color: '#F2EBDD' }}>See the company as built,</div>
-            <div style={{ color: '#B8AD98' }}>not as drawn.</div>
+            <div style={{ color: '#F2EBDD' }}>See your enterprise as built,</div>
+            <div style={{ color: '#B8AD98' }}>and transform with AI.</div>
           </div>
           <div style={{ marginTop: 28, fontSize: 26, color: '#B8AD98' }}>
-            Due diligence and transformation, from a company’s own data
+            Operational due diligence and AI transformation, from a company’s actual data
           </div>
         </div>
       </div>

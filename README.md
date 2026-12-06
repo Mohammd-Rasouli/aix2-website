@@ -1,13 +1,16 @@
 # AIx2 marketing site
 
+State on 2026-12-06. The project history and decisions are in `docs/handoff/HANDOFF.md`.
+
 ## 1. What this is
 
-The AIx2 marketing website, built from `BRIEF.md` and the content files in `inputs/content/`. The design direction is "the AIx2 lens": warm dark (charcoal, cream, gold), with red used only for findings. There is also a light theme, switched with the toggle in the header. A 3D scene (the company model under a gold lens) plays in the home hero on desktop. Stack: Next.js 16 App Router, React 19, TypeScript, three.js with @react-three/fiber, GSAP ScrollTrigger, Lenis.
+The AIx2 marketing website (aix2.ai): operational due diligence and AI transformation from a company's actual data. Design direction "the AIx2 lens" in the **AIx2 brand palette** (Black, Deep Blue #004D80, Grey #D5D5D5, Gold #C9A35B with a metallic sheen on buttons). A first visit sees **light mode**; the header toggle switches to dark. Red is used only for findings. On desktop a 3D scene (the company as drawn, with the company as built under a magnifier) plays behind the home hero, with one caption per step of the Five Step Method.
+
+Stack: Next.js 16 App Router, React 19, TypeScript 6.0.3 (pinned), three.js with @react-three/fiber, GSAP ScrollTrigger, Lenis. The site is fully static: no API routes, no database, no environment variables.
 
 ## 2. Requirements
 
-- Node.js 20.9 or newer (`engines` in `package.json`).
-- npm.
+Node.js 20.9 or newer (Node 22 LTS recommended), npm.
 
 ## 3. Run locally
 
@@ -16,101 +19,73 @@ npm install
 npm run dev -- --port 3000
 ```
 
-Routes (from `app/sitemap.ts`): `/`, `/companies`, `/investors`, `/how-it-works`, `/atlas`, `/proof` and its four case pages (`/proof/industrial-manufacturer-istanbul`, `/proof/technology-reseller-frankfurt`, `/proof/software-provider-europe`, `/proof/it-network-canada`), `/insights`, `/insights/stanford-ai-investment-series`, `/company/team`, `/company/principles`, `/company/careers`, `/partners`, `/trust`, `/contact`, `/talks/plug-and-play-summit-2026`, and `/legal/privacy`, `/legal/terms`, `/legal/imprint`, `/legal/cookies`. Not in the sitemap: `/styleguide` (the component sheet) and `/directions`, `/directions/a|b|c` (design prototypes).
+## 4. Pages (52 in `app/sitemap.ts`)
 
-## 4. Build and check
+- **Home** `/`: hero with the impact figures, Trusted by (client logos), The problem, One-Week Proof, Five Step Method, Who we serve, Customers, Stanford sessions, closing call to action.
+- **For companies** `/companies`, and by goal `/companies/diagnosis`, `/optimal-design`, `/strategy`, `/monitoring`, `/ai-readiness`.
+- **Industries** `/industries/manufacturing`, `/healthcare`, `/pharma`, `/utilities`, `/oil-and-gas`, `/insurance`, `/banking`, `/supply-chain`.
+- **For investors** `/investors`, and `/investors/due-diligence`, `/m-and-a`, `/value-creation`, `/ai-readiness`, `/private-equity`, `/family-offices`, `/lps-and-endowments`, `/sovereign`.
+- **How it works** `/how-it-works`, **Paradigm** `/paradigm` (`/atlas` redirects here), **Consultancy** `/consultancy`, **Trust** `/trust`, **Partners** `/partners`.
+- **Customers** `/proof` and seven case pages: `/proof/it-network-canada` (MicroAge), `/proof/industrial-manufacturer-istanbul` (Northexzone), `/proof/lubricants-manufacturer-uae` (Mirr Oils), `/proof/electrical-equipment-supplier-istanbul` (Welektrik), `/proof/technology-reseller-frankfurt` (Futura-Tec), `/proof/dental-education-consulting-texas` (Edu Journey), `/proof/software-provider-europe` (EPC).
+- **Insights** `/insights`, `/insights/stanford-ai-investment-series`, `/insights/research/fundraising-2025`, `/insights/podcasts/the-derivative`, `/insights/essays/ai-platforms-for-alternative-investment`, `/insights/guides/chatgpt-vs-vertical-ai`, and the talk page `/talks/plug-and-play-summit-2026`.
+- **Company** `/company/team`, `/company/principles`, `/company/careers`, **Contact** `/contact`.
+- **Legal** `/legal/privacy`, `/terms`, `/imprint`, `/cookies` (drafts, noindex).
+- Not in the sitemap, noindex: `/styleguide` (component sheet), `/directions`, `/directions/a|b|c` (design prototypes).
+
+**Contact:** there is no form. Every call to action books a call on HubSpot (https://meetings.hubspot.com/aix2/aix2-team) or e-mails **info@aix2.ai**.
+
+## 5. Build and check
 
 ```
-npm run build           # production build
-npm start               # serve the build (add -- -p 3100 to change the port)
+npm run build           # production build (64 static pages)
+npm start -- -p 3400    # serve the build. Windows reserves ports 3052-3151.
 npx tsc --noEmit -p .   # type-check
+AIX2_STATIC=1 npm run build   # export the whole site as static files to out/
 ```
 
-TypeScript is pinned to 6.0.3. TypeScript 7 has no compiler API, and Next.js needs one, so do not upgrade it until Next supports that. Other dependencies are pinned to exact versions too.
+TypeScript is pinned to 6.0.3: TypeScript 7 has no compiler API and Next.js needs one. Other dependencies are pinned too.
 
-## 5. Editing content
+## 6. Editing content
 
-All copy lives in typed files, so no component needs to change for a text edit:
+All copy lives in typed files; no component changes for a text edit.
 
-- `content/home.ts`: the home page.
-- `content/site.ts`: site name, URL, navigation, footer, global strings.
-- `content/pages/*`: inner pages (one file per page, listed in `content/pages/index.ts`).
-- `content/cases/*`: the four case pages, plus `content/caseFrame.ts` and `content/caseTags.ts`.
+- `content/home.ts`: the home page (hero, impact figures, the five-step captions `hero.story`, sections, customer cards).
+- `content/site.ts`: site name, URL, menus, footer, announcement bar, call to action.
+- `content/pages/*`: inner pages (index in `content/pages/index.ts`). Some files hold several pages: `goals.ts`, `industries.ts`, `investorTopics.ts`.
+- `content/cases/*`: the seven case pages; `content/cases/index.ts` sets their order; `content/caseFrame.ts`, `content/caseTags.ts`, `content/cases/logos.ts`.
+- `content/pages/seriesProgramme.ts`: the Stanford sessions and guests, generated by `.work/series/build_programme.py`.
 
-Rules (BRIEF §8):
+Rules:
 
-- English copy is used verbatim from `inputs/content/` (LC = `AIx2_landing_content.md`, SS = `AIx2_site_structure.md`, BS = `AIx2_brand_strategy.md`). Any new or changed string gets a row in `docs/copy-changes.md` (a CC row, status Proposed).
-- Never invent numbers, clients, quotes, people, logos, awards or certifications. Every number needs an ID in `docs/facts.md`, listed in the item's `facts` array. Facts marked ⛔ are never used; ⚠️ facts carry their open question.
-- Clients are anonymous ("Industrial manufacturer, Istanbul"). No client or person names from the client stories.
-- Anything "to confirm" gets `dependsOn: 'OQ-xx'` on the item. The site then shows a visible placeholder chip ("Placeholder until OQ-xx is answered"). Each OQ must have an entry in `docs/open-questions.md`.
-- The avoid-words table at the end of `inputs/content/AIx2_landing_content.md` applies everywhere, including SEO text and alt text.
-- No Persian on the site. Persian in the inputs is guidance, not copy.
+- Any new or changed string gets a row in `docs/copy-changes.md` (CC, status Proposed).
+- Never invent numbers, clients, quotes, people, logos, awards or certifications. Every number has an ID in `docs/facts.md`, listed in the item's `facts`. ⛔ facts are never used; ⚠️ facts carry their open question.
+- Client **company** names are allowed; people's names from client stories are not. Stanford guests are shown by name, title and organization, as Stanford and aix2.ai publish them.
+- Anything "to confirm" gets `dependsOn: 'OQ-xx'`, which shows a visible placeholder chip, plus an entry in `docs/open-questions.md`.
+- The avoid-words table at the end of `inputs/content/AIx2_landing_content.md` applies everywhere, including SEO and alt text. No Persian on the site.
 
-**Add an inner page.** Create `content/pages/<name>.ts` exporting a `PageContent` (see `content/pages/types.ts`): metadata plus `blocks: Block[]`. A block is one of `cards`, `list`, `steps`, `timeline`, `flow`, `stats`, `compare`, `prose`, `cta`, or `{ type: 'home', ref }` to reuse a home section. Register it in `content/pages/index.ts`, add the route folder under `app/`, and add it to `app/sitemap.ts`.
+**Add an inner page.** Export a `PageContent` (see `content/pages/types.ts`): metadata plus `blocks`. Block types: `cards`, `list`, `steps`, `timeline`, `flow`, `stats`, `compare`, `prose`, `cta`, `diagram`, `gallery`, `imageCompare`, `logos`, `investorHub`, `oneWeekProof`, `seriesFeature`, or `{ type: 'home', ref }` to reuse a home section. Register it, add the route folder under `app/`, and add it to `app/sitemap.ts` and `aix2-tools/export-site.mjs`.
 
-**Add a case page.** Add `content/cases/<slug>.ts` following an existing case, register it in `content/cases/index.ts`, and add `/proof/<slug>` to `app/sitemap.ts`. Case numbers must trace to `docs/facts.md`.
+**Themes.** `components/shell/theme.ts`: family `brand` (default; `brand-light` first, `brand` dark) or `warm` (kept, unused). The mode is saved in localStorage as `aix2-mode`. Tokens in `styles/tokens.css`; components use semantic roles only.
 
-**Themes.** Tokens are in `styles/tokens.css`: raw palette first, then semantic roles per theme. `[data-theme='warm']` is the default and `[data-theme='light']` is the alternative (stored in localStorage as `aix2-theme`). Components use semantic roles only, never raw colors. Rules per token: `docs/design-tokens.md`.
+## 7. Accessibility and motion
 
-## 6. Accessibility and motion
+WCAG 2.2 AA with keyboard paths (axe: 0 violations on every route in both modes at the last full check). Under `prefers-reduced-motion` and on phones and tablets there is no 3D: still images instead. The canvas pixel ratio is capped at 1.5.
 
-- Target: WCAG 2.2 AA, with keyboard paths for every interaction. axe reported 0 violations on every route, desktop and phone, in both themes (see `docs/qa/`).
-- `prefers-reduced-motion`: no 3D; stills are shown instead.
-- The 3D scene runs only on desktop (viewport 1024 px or wider) without reduced motion. Phones and tablets get still images. The smooth-scroll layer (Lenis) and the pointer lens need a fine pointer.
-- Pixel ratio is capped: `dpr={[1, 1.5]}` in `components/scan/LensCanvas.tsx`, so the canvas never renders above 1.5x.
+## 8. Code and hosting
 
-## 7. Deploying to Vercel
+- GitHub: https://github.com/Mohammd-Rasouli/AIX2-website-new, branch `main`, pushed from the local branch `site` (an orphan branch with the site's code only; `.gitignore` keeps `inputs/`, `docs/`, `deliver/` and project notes out).
+- Hosting plan: a new Vercel project from that repo, then move the aix2.ai domain to it in Vercel. `vercel.json` sets security and cache headers; `.vercelignore` keeps confidential folders out of a CLI upload. A `Dockerfile` is included for self-hosting. A static export (`AIX2_STATIC=1`) works on any static host.
+- Before launch: the Next.js version should be upgraded (the build warns of a known security vulnerability).
 
-1. Import the folder (or the repo, once it is in one) as a new Vercel project. The framework is detected as Next.js; `vercel.json` sets it explicitly and adds security and cache headers.
-2. Environment variables: see `.env.example`. None are required today.
-3. Set the production domain to match `site.url` in `content/site.ts` (currently `https://aix2.ai`). The sitemap, canonical URLs and Open Graph image use it.
-4. Contact form: `/api/contact` (`app/api/contact/route.ts`) is a placeholder (OQ-33). It validates and answers, but stores and forwards nothing. Wire it to the chosen CRM or mail service before launch.
-5. Otherwise the site is static. In the build output the pages (home, inner pages, case pages, legal, styleguide, sitemap, robots, icon, Open Graph image) are prerendered; only `/api/contact` runs on demand.
+## 9. Offline copies (to show people)
 
-`vercel.json` sets no Content-Security-Policy (the site uses inline scripts) and no rewrites.
+`deliver/AIx2-site.html` (the whole site in one file) and `deliver/AIx2-landing.html` (home only) open by double-click with no network. Rebuild after changes: production server on port 3400, then `aix2-tools/export-site.mjs`, `pack-site.mjs`, `pack-verify.mjs`, and `singlefile.mjs` for the landing (see HANDOFF.md).
 
-## 8. QA tools
+## 10. QA tools
 
-The scripts live outside the project in `C:\Users\Yousef\code\aix2-tools` (Playwright driving the installed Chrome; a copy is in `docs/handoff/tools/`; run `npm i playwright-core` there if needed). Start a production server first (`npm run build`, then `npx next start -p 3100`).
+In `C:\Users\Yousef\code\aix2-tools` (copies in `docs/handoff/tools/`; Playwright driving the installed Chrome): `axe.mjs`, `lh.mjs` (Lighthouse), `pageshots.mjs`, `fullpages.mjs`, `shotat.mjs`, `storyshots.mjs`, `qa-touch.mjs`, `qa-reduced-motion.mjs`, `contentaudit*.mjs`. Scratch output goes in `.work/`.
 
-- `axe.mjs [baseUrl] [outDir] [filter]`: axe-core on every route. `THEME=light` for the light theme.
-- `qa-touch.mjs [targets|all]`: touch-target sizes (nothing under 24 px) and touch behavior.
-- `pageshots.mjs`: full-page screenshots; `THEME=light` for the light theme.
-- `lh.mjs [baseUrl] [outDir] [filter]`: Lighthouse, desktop and mobile; reports go to `docs/qa/lighthouse/`.
-- `singlefile.mjs`: exports the landing as one offline HTML file (`deliver/AIx2-landing.html`). `SF_REUSE=1` reuses the cached crawl. `SF_PAGE=<route>` exports another page, and `SF_PAGES='<json map of route to file name>'` exports several linked pages. Keep `singlefile-shim.js` beside it; `singlefile-verify.mjs` checks the result offline.
-- Others: `qa-reduced-motion.mjs`, `qa-kbd-tab.mjs`, `qa-widths.mjs`, `perf.mjs`, `contentaudit*.mjs` (avoid-words, numbers, links). Details in `docs/handoff/HANDOFF.md` §6.
+## 11. Before launch
 
-Scratch output goes in `.work/`.
-
-## 9. Where things are
-
-```
-app/          routes, api/contact, sitemap, robots, opengraph-image
-components/   ds/ (design system), home/ (home sections), page/ (inner-page blocks),
-              scan/ (3D scene), shell/ (header, footer, scroll)
-content/      all copy (home, site, pages/, cases/, types)
-styles/       tokens.css
-public/       hero/ (scan stills), logos/ (home "Trusted by" wall)
-inputs/       the brief's content files and company material
-docs/         project documents (below)
-deliver/      offline HTML exports
-```
-
-Docs index:
-
-- `docs/facts.md`: every number and claim with its source and status.
-- `docs/open-questions.md`: contradictions and "to confirm" items (OQ-xx).
-- `docs/copy-changes.md`: proposed copy changes (CC rows).
-- `docs/sitemap.md`: page map.
-- `docs/components.md`: component list.
-- `docs/design-tokens.md`: token rules.
-- `docs/design-directions.md`, `docs/directions/`: the design directions and the approved one.
-- `docs/current-site-inventory.md`, `docs/reference-teardown.md`, `docs/references/`: research on the current site and references.
-- `docs/credits.md`: credits and licenses.
-- `docs/qa/`: Lighthouse, axe, interaction, performance and content-audit reports.
-- `docs/styleguide/`: styleguide captures.
-- `docs/handoff/`: state, decisions and next steps (`HANDOFF.md`), chat logs, memory notes, originals, tool copies.
-
-## 10. Before launch
-
-Read `docs/placeholders.md` (every visible placeholder and what unlocks it) and `docs/open-questions.md` (unanswered questions, with severity). Resolve or accept each, then remove the matching `dependsOn` flags.
+- `docs/placeholders.md` and `docs/open-questions.md`: resolve or accept each item. The highest: the Welektrik and Mirr Oils figures are scenario figures (OQ-41, OQ-42), the legal pages are drafts (OQ-14), team names and photos (OQ-06), the Stanford series name (OQ-03), consent to name the clients.
+- Upgrade Next.js, then build and re-check.
