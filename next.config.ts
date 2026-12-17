@@ -13,6 +13,47 @@ const nextConfig: NextConfig = {
   // three.js ships modern ESM; transpiling keeps older Safari happy.
   transpilePackages: ['three'],
   ...(isStatic ? { output: 'export' as const, trailingSlash: true, images: { unoptimized: true } } : {}),
+  // capitalandinnovation.aix2.ai shows the /capital-and-innovation page at its root. The domain must also
+  // be added to the hosting project (Vercel > Domains) with a DNS record. Rewrites do not apply to a static export.
+  // The conference and sponsorship pages are hand-built HTML files in public/capital-and-innovation/*/index.html.
+  ...(isStatic
+    ? {}
+    : {
+        async redirects() {
+          return [
+            {
+              source:
+                '/:path((?!capital-and-innovation|conference|sponsorship|lp-seminars|_next|favicon|icon|apple-icon|robots\\.txt|sitemap\\.xml|.*\\.[a-z0-9]+$).+)',
+              has: [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }],
+              destination: 'https://www.aix2.ai/:path',
+              permanent: false,
+            },
+          ];
+        },
+        async rewrites() {
+          const host = [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }];
+          // The hub, conference and sponsorship pages are hand-built HTML in public/capital-and-innovation/.
+          const htmlPages = ['', '/conference', '/sponsorship'];
+          return {
+            beforeFiles: [
+              ...htmlPages.map((path) => ({
+                source: `/capital-and-innovation${path}`,
+                destination: `/capital-and-innovation${path}/index.html`,
+              })),
+              ...htmlPages.map((path) => ({
+                source: path || '/',
+                has: host,
+                destination: `/capital-and-innovation${path}/index.html`,
+              })),
+              {
+                source: '/lp-seminars',
+                has: host,
+                destination: '/capital-and-innovation/lp-seminars',
+              },
+            ],
+          };
+        },
+      }),
 };
 
 export default nextConfig;
