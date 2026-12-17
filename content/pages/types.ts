@@ -40,7 +40,7 @@ export type Block =
   /** Market or reference numbers, each with its source. */
   | (BlockHead & { type: 'stats'; items: { figure: string; text: string; source: string; href?: string; facts: string[] }[] })
   /** A comparison table by category. */
-  | (BlockHead & { type: 'compare'; columns: string[]; rows: { label: string; cells: string[] }[]; footnote?: string })
+  | (BlockHead & { type: 'compare'; /** 'last' (default) marks the last column as ours. */ highlight?: 'last' | 'none'; columns: string[]; rows: { label: string; cells: string[] }[]; footnote?: string })
   /** Client logos (company names allowed since 2026-10-30), each optionally linked to its case. */
   | (BlockHead & { type: 'logos'; items: { name: string; logo: string; w: number; h: number; href?: string }[] })
   /** Atlas's compare view: drag a divider across one picture to turn before into after. */
