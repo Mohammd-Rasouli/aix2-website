@@ -20,7 +20,15 @@ const nextConfig: NextConfig = {
     ? {}
     : {
         async redirects() {
+          const site = 'https://capitalandinnovation.aix2.ai';
           return [
+            // The Capital & Innovation pages live only at short paths on their own domain.
+            { source: '/capital-and-innovation', destination: `${site}/`, permanent: false },
+            {
+              source: '/capital-and-innovation/:page(conference|sponsorship|lp-seminars)',
+              destination: `${site}/:page`,
+              permanent: false,
+            },
             {
               source:
                 '/:path((?!capital-and-innovation|conference|sponsorship|lp-seminars|_next|favicon|icon|apple-icon|robots\\.txt|sitemap\\.xml|.*\\.[a-z0-9]+$).+)',
@@ -35,17 +43,11 @@ const nextConfig: NextConfig = {
           // Every Capital & Innovation page is hand-built HTML in public/capital-and-innovation/.
           const htmlPages = ['', '/conference', '/sponsorship', '/lp-seminars'];
           return {
-            beforeFiles: [
-              ...htmlPages.map((path) => ({
-                source: `/capital-and-innovation${path}`,
-                destination: `/capital-and-innovation${path}/index.html`,
-              })),
-              ...htmlPages.map((path) => ({
-                source: path || '/',
-                has: host,
-                destination: `/capital-and-innovation${path}/index.html`,
-              })),
-            ],
+            beforeFiles: htmlPages.map((path) => ({
+              source: path || '/',
+              has: host,
+              destination: `/capital-and-innovation${path}/index.html`,
+            })),
           };
         },
       }),
