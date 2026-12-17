@@ -25,3 +25,6 @@ export { guideChatgptVsVertical } from './insights-guide';
 export { goalPages } from './goals';
 export { consultancy } from './consultancy';
 export { capitalAndInnovation } from './capitalAndInnovation';
+export { ciConference } from './ciConference';
+export { ciSponsorship } from './ciSponsorship';
+export { ciSeminars } from './ciSeminars';

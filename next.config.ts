@@ -20,13 +20,11 @@ const nextConfig: NextConfig = {
     : {
         async rewrites() {
           return {
-            beforeFiles: [
-              {
-                source: '/',
-                has: [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }],
-                destination: '/capital-and-innovation',
-              },
-            ],
+            beforeFiles: ['', '/conference', '/sponsorship', '/lp-seminars'].map((path) => ({
+              source: path || '/',
+              has: [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }],
+              destination: `/capital-and-innovation${path}`,
+            })),
           };
         },
       }),

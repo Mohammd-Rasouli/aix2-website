@@ -142,7 +142,7 @@ function BlockBody({ b }: { b: Exclude<Block, { type: 'home' }> }) {
               return (
                 <li key={it.title} id={it.id} className={styles.card}>
                   {it.href ? (
-                    <a className={styles.cardLink} href={it.href}>
+                    <a className={styles.cardLink} href={it.href} {...(/^https?:\/\//.test(it.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                       {inner}
                     </a>
                   ) : (
@@ -305,7 +305,7 @@ function BlockBody({ b }: { b: Exclude<Block, { type: 'home' }> }) {
                 <tr>
                   <td />
                   {b.columns.map((c, i) => (
-                    <th key={c} scope="col" data-us={i === b.columns.length - 1 ? 'true' : undefined}>
+                    <th key={c} scope="col" data-us={b.highlight !== 'none' && i === b.columns.length - 1 ? 'true' : undefined}>
                       {c}
                     </th>
                   ))}
@@ -316,7 +316,7 @@ function BlockBody({ b }: { b: Exclude<Block, { type: 'home' }> }) {
                   <tr key={r.label}>
                     <th scope="row">{r.label}</th>
                     {r.cells.map((c, i) => (
-                      <td key={i} data-us={i === b.columns.length - 1 ? 'true' : undefined} data-col={b.columns[i]}>
+                      <td key={i} data-us={b.highlight !== 'none' && i === b.columns.length - 1 ? 'true' : undefined} data-col={b.columns[i]}>
                         {c}
                       </td>
                     ))}
