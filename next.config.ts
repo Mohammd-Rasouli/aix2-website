@@ -13,6 +13,23 @@ const nextConfig: NextConfig = {
   // three.js ships modern ESM; transpiling keeps older Safari happy.
   transpilePackages: ['three'],
   ...(isStatic ? { output: 'export' as const, trailingSlash: true, images: { unoptimized: true } } : {}),
+  // capitalandinnovation.aix2.ai shows the /capital-and-innovation page at its root. The domain must also
+  // be added to the hosting project (Vercel > Domains) with a DNS record. Rewrites do not apply to a static export.
+  ...(isStatic
+    ? {}
+    : {
+        async rewrites() {
+          return {
+            beforeFiles: [
+              {
+                source: '/',
+                has: [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }],
+                destination: '/capital-and-innovation',
+              },
+            ],
+          };
+        },
+      }),
 };
 
 export default nextConfig;

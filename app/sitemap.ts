@@ -42,6 +42,7 @@ const routes = [
   '/investors/ai-readiness',
   '/insights',
   '/insights/stanford-ai-investment-series',
+  '/capital-and-innovation',
   '/insights/research/fundraising-2025',
   '/insights/podcasts/the-derivative',
   '/insights/essays/ai-platforms-for-alternative-investment',
