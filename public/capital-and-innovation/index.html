@@ -2,67 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Capital &amp; Innovation · Stanford</title>
+<title>Stanford Capital &amp; Innovation</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Capital and Innovation: insight into the global industry and capital behind AI and innovation, across investors, LPs, GPs, operators and top AI researchers.">
-<meta property="og:title" content="Capital &amp; Innovation · Stanford">
-<meta property="og:description" content="The conference, the Stanford LP Seminars, the podcast and articles on capital and innovation.">
+<meta name="description" content="Stanford Capital &amp; Innovation brings together institutional investors, industry leaders and AI researchers: the conference, the Stanford LP Seminar, the podcast and articles.">
+<meta property="og:title" content="Stanford Capital &amp; Innovation">
+<meta property="og:description" content="The conference, the Stanford LP Seminar, the podcast, articles and media coverage.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b2c37">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b2c37'/%3E%3Cpath d='M4 23c6 0 8-3 10-8 2-6 7-8 11-5-4 0-6 2-6 5 0 5 4 8 9 8z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:image" content="/capital-and-innovation/assets/logo.png">
+<meta name="theme-color" content="#6b1e2c">
+<link rel="icon" href="/capital-and-innovation/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#10242e;--soft:#4a5e68;--deep:#0b2c37;--sky:#e3eff2;--line:#c5d4d9;--tile:#c9472b;--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+:root{color-scheme:light;--ink:#1d1a1b;--soft:#5d5557;--line:#e4dcd2;--paper:#f6f2ea;--maroon:#6b1e2c;--gold:#b39760;--cream:#f4f0e6;--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-header.top{border-bottom:1px solid var(--line);background:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{font-family:var(--serif);font-size:24px;text-decoration:none;color:var(--ink)}
-.home{font-weight:600;font-size:15px;text-decoration:none;color:var(--deep);padding:9px 16px;border:1px solid var(--line);border-radius:999px;transition:background .2s,border-color .2s}
-.home:hover{background:var(--sky);border-color:var(--deep)}
-.hero{background:linear-gradient(180deg,#0b2c37 0%,#123d4b 100%);color:#fff;padding:88px 0 96px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9fc3cd}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.2vw,76px);line-height:1.04;letter-spacing:-.015em;margin:18px 0 26px}
-.lede{max-width:720px;font-size:clamp(18px,2vw,21px);line-height:1.6;color:#d7e7eb}
-main{padding:72px 0 96px;background:var(--sky)}
-.grid{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.grid li{grid-column:span 2}
-.grid li:nth-child(-n+2){grid-column:span 3}
-.card{display:flex;flex-direction:column;height:100%;min-height:236px;padding:30px 30px 26px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--deep);box-shadow:0 14px 34px rgba(11,44,55,.12)}
-.card:focus-visible{outline:3px solid var(--tile);outline-offset:3px}
-.kicker{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tile)}
-.card h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin:12px 0 10px;color:var(--ink)}
-.card p{color:var(--soft);font-size:16px}
-.go{margin-top:auto;padding-top:22px;font-weight:600;font-size:15px;color:var(--deep);display:inline-flex;align-items:center;gap:8px}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+header.top{background:var(--maroon);color:var(--cream);border-bottom:1px solid rgba(244,240,230,.14)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:6px;box-shadow:0 0 0 1px rgba(244,240,230,.25)}
+.brand span{font-family:var(--serif);font-size:21px}
+.brand em{font-style:normal;color:var(--gold)}
+.home{font-weight:600;font-size:14.5px;text-decoration:none;color:var(--cream);padding:9px 16px;border:1px solid rgba(244,240,230,.4);border-radius:999px;transition:background .2s,border-color .2s}
+.home:hover{background:rgba(244,240,230,.1);border-color:var(--cream)}
+.hero{background:var(--maroon);color:var(--cream);padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1fr 260px;gap:56px;align-items:center}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5.6vw,70px);line-height:1.05;letter-spacing:-.012em;margin:16px 0 24px}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{max-width:640px;font-size:clamp(17px,1.9vw,20px);line-height:1.6;color:#e9dfd6}
+.mark{width:260px;height:260px;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 0 1px rgba(244,240,230,.18)}
+main{padding:64px 0 96px}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.grid>li{grid-column:span 3;display:flex}
+.grid>li.third{grid-column:span 2}
+.card{position:relative;display:flex;flex-direction:column;width:100%;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;background:var(--bg);transition:transform .25s ease,box-shadow .25s ease}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px rgba(29,26,27,.18)}
+a.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.visual{position:relative;height:220px;overflow:hidden}
+.visual img{width:100%;height:100%;object-fit:cover}
+.visual::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,var(--bg))}
+.body{display:flex;flex-direction:column;flex:1;padding:4px 30px 28px}
+.tag{display:inline-flex;align-items:center;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.card h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.3vw,30px);line-height:1.15;margin:14px 0 8px}
+.card p{font-size:15.5px;color:rgba(255,255,255,.84)}
+.go{margin-top:auto;padding-top:22px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
 .go span{transition:transform .25s ease}
-.card:hover .go span{transform:translateX(4px)}
+a.card:hover .go span{transform:translateX(4px)}
+.icon{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);margin:28px 0 18px}
+.icon svg{width:30px;height:30px}
+.conference{--bg:#0b2c37}
+.seminar{--bg:#13213a}
+.seminar .tag{background:rgba(201,163,79,.28);color:#f1d79a}
+.podcast{--bg:#6b1e2c}
+.articles{--bg:#8d7140}
+.media{--bg:#2f3a40}
+.listen{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.listen a{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;text-decoration:none;color:#fff;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.38);transition:background .2s,border-color .2s}
+.listen a:hover,.listen a:focus-visible{background:rgba(255,255,255,.14);border-color:#fff}
+.listen svg{width:16px;height:16px;flex:none}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{text-decoration:none;font-weight:600;color:var(--deep)}
-@media (max-width:900px){.grid li,.grid li:nth-child(-n+2){grid-column:span 3}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}.grid li,.grid li:nth-child(-n+2){grid-column:auto}.hero{padding:64px 0 72px}main{padding:48px 0 72px}}
+footer a{text-decoration:none;font-weight:600;color:var(--maroon)}
+@media (max-width:960px){.grid>li,.grid>li.third{grid-column:span 6}.hero .wrap{grid-template-columns:1fr;gap:32px}.mark{width:140px;height:140px;order:-1}}
+@media (min-width:641px) and (max-width:960px){.grid>li.third{grid-column:span 3}.grid>li.third:last-child{grid-column:span 6}}
+@media (max-width:640px){.hero{padding:44px 0 56px}main{padding:36px 0 64px}.visual{height:180px}.body{padding:4px 22px 24px}.brand span{font-size:17px}.home{padding:8px 12px;font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/capital-and-innovation">Capital &amp; Innovation</a>
+    <a class="brand" href="/capital-and-innovation"><img src="/capital-and-innovation/assets/logo.png" alt="" width="44" height="44"><span>Stanford Capital <em>&amp;</em> Innovation</span></a>
     <a class="home" href="https://www.aix2.ai">AIx2 home</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Stanford · Capital and Innovation Series</p>
-    <h1>Where capital meets<br>the frontier of AI.</h1>
-    <p class="lede">Capital &amp; Innovation brings together institutional investors, industry leaders and AI researchers to share perspectives on how capital and innovation shape each other, and how the dynamics are changing across LPs, GPs, operators and the frontier of AI.</p>
+    <div>
+      <p class="eyebrow">Conference · Seminars · Podcast · Articles</p>
+      <h1>Where capital meets<br>the frontier of <em>AI</em>.</h1>
+      <p class="lede">Stanford Capital &amp; Innovation brings together institutional investors, industry leaders and AI researchers to share perspectives on how capital and innovation shape each other, and how the dynamics are changing across LPs, GPs, operators and the frontier of AI.</p>
+    </div>
+    <img class="mark" src="/capital-and-innovation/assets/logo.png" alt="Stanford Capital &amp; Innovation logo" width="260" height="260">
   </div>
 </section>
 
@@ -70,43 +98,62 @@ footer a{text-decoration:none;font-weight:600;color:var(--deep)}
   <div class="wrap">
     <ul class="grid">
       <li>
-        <a class="card" href="/capital-and-innovation/conference">
-          <span class="kicker">April 1, 2027</span>
-          <h2>Capital &amp; Innovation Conference at Stanford University</h2>
-          <p>The AI IPO wave and LP portfolios, with top allocators, pre-IPO executives and AI researchers.</p>
-          <span class="go">Visit the conference <span aria-hidden="true">&rarr;</span></span>
+        <a class="card conference" href="/capital-and-innovation/conference">
+          <div class="visual"><img src="/capital-and-innovation/assets/wave.jpg" alt="" width="1200" height="700"></div>
+          <div class="body">
+            <span class="tag">Conference · April 1, 2027</span>
+            <h2>Capital &amp; Innovation Conference at Stanford University</h2>
+            <p>The AI IPO wave and LP portfolios, with top allocators, pre-IPO executives and AI researchers.</p>
+            <span class="go">Visit the conference <span aria-hidden="true">&rarr;</span></span>
+          </div>
         </a>
       </li>
       <li>
-        <a class="card" href="/capital-and-innovation/lp-seminars">
-          <span class="kicker">Fall 2026</span>
-          <h2>Stanford LP Seminars</h2>
-          <p>Eleven curated conversations with leading LPs and allocators on how they evaluate managers and build portfolios.</p>
-          <span class="go">See the program <span aria-hidden="true">&rarr;</span></span>
+        <a class="card seminar" href="/capital-and-innovation/lp-seminars">
+          <div class="visual"><img src="/capital-and-innovation/assets/lp-seminar-photo.jpg" alt="" width="840" height="900" style="object-position:center 35%"></div>
+          <div class="body">
+            <span class="tag">Seminar series · Since March 2025</span>
+            <h2>Stanford LP Seminar</h2>
+            <p>CIOs and CEOs of pension funds, sovereign funds, endowments, foundations and family offices, on stage at Stanford.</p>
+            <span class="go">See the seminar <span aria-hidden="true">&rarr;</span></span>
+          </div>
         </a>
       </li>
-      <li>
-        <a class="card" href="https://open.spotify.com/show/4I6RSYkaq97g8NbQVyQAMo" target="_blank" rel="noopener">
-          <span class="kicker">Podcast</span>
-          <h2>Capital &amp; Innovation Podcast</h2>
-          <p>Conversations with allocators, investors, operators and AI researchers.</p>
-          <span class="go">Listen <span aria-hidden="true">&rarr;</span></span>
+      <li class="third">
+        <div class="card podcast">
+          <div class="body">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+            <span class="tag">Podcast</span>
+            <h2>Capital &amp; Innovation Podcast</h2>
+            <p>Every conversation, to watch or listen.</p>
+            <div class="listen">
+              <a href="https://www.youtube.com/@StanfordCapitalAndInnovation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg>YouTube</a>
+              <a href="https://open.spotify.com/show/4I6RSYkaq97g8NbQVyQAMo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm5 15.9a.7.7 0 0 1-1 .2c-2.7-1.6-6-2-10-1.1a.7.7 0 1 1-.3-1.4c4.3-1 8-.6 11 1.3.3.2.4.6.2 1Zm1.4-3.1a.9.9 0 0 1-1.2.3c-3-1.9-7.7-2.4-11.3-1.3a.9.9 0 1 1-.5-1.7c4.1-1.2 9.2-.6 12.7 1.5.4.3.5.8.3 1.2Zm.1-3.2C14.9 8.5 8.8 8.3 5.3 9.4a1 1 0 1 1-.6-2c4-1.2 10.8-1 15 1.5a1 1 0 0 1-1 1.7Z"/></svg>Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/stanford-capital-and-innovation/id6846445226" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="2.2"/><path d="M12 13.5v7M7.8 15.6a6 6 0 1 1 8.4 0M5 18.3a9.5 9.5 0 1 1 14 0"/></svg>Apple Podcasts</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="third">
+        <a class="card articles" href="https://substack.com/@stanfordcapitalandinnovation" target="_blank" rel="noopener">
+          <div class="body">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8l-5-5Z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h7"/></svg></div>
+            <span class="tag">Articles</span>
+            <h2>Capital &amp; Innovation Articles</h2>
+            <p>Essays and session write-ups on Substack.</p>
+            <span class="go">Read the articles <span aria-hidden="true">&rarr;</span></span>
+          </div>
         </a>
       </li>
-      <li>
-        <a class="card" href="https://substack.com/@stanfordcapitalandinnovation" target="_blank" rel="noopener">
-          <span class="kicker">Articles</span>
-          <h2>Capital &amp; Innovation Articles</h2>
-          <p>Essays and session write-ups on capital allocation and AI.</p>
-          <span class="go">Read <span aria-hidden="true">&rarr;</span></span>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="/capital-and-innovation/sponsorship">
-          <span class="kicker">Presentation</span>
-          <h2>Our Conference Presentation</h2>
-          <p>Who will be in the room, the program, and how to take part as a sponsor.</p>
-          <span class="go">View the presentation <span aria-hidden="true">&rarr;</span></span>
+      <li class="third">
+        <a class="card media" href="https://www.aix2.ai/insights">
+          <div class="body">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V19a1.5 1.5 0 0 0 1.5 1.5H6A2 2 0 0 1 4 18.5v-13Z"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5V19a1.5 1.5 0 0 1-3 0M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg></div>
+            <span class="tag">Media coverage</span>
+            <h2>Media Coverage</h2>
+            <p>Conferences, keynotes, podcasts and articles featuring Dr. Mohammad Rasouli.</p>
+            <span class="go">See the coverage <span aria-hidden="true">&rarr;</span></span>
+          </div>
         </a>
       </li>
     </ul>
@@ -115,8 +162,8 @@ footer a{text-decoration:none;font-weight:600;color:var(--deep)}
 
 <footer>
   <div class="wrap">
-    <span>Capital &amp; Innovation · Organized by AIx2 · Stanford, California</span>
-    <span><a href="https://www.youtube.com/@StanfordCapitalAndInnovation" target="_blank" rel="noopener">YouTube</a> · <a href="https://podcasts.apple.com/us/podcast/stanford-capital-and-innovation/id6846445226" target="_blank" rel="noopener">Apple Podcasts</a> · <a href="https://www.aix2.ai">aix2.ai</a></span>
+    <span>Stanford Capital &amp; Innovation · Organized by AIx2 · Stanford, California</span>
+    <a href="https://www.aix2.ai">aix2.ai</a>
   </div>
 </footer>
 </body>

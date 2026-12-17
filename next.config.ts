@@ -32,8 +32,8 @@ const nextConfig: NextConfig = {
         },
         async rewrites() {
           const host = [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }];
-          // The hub, conference and sponsorship pages are hand-built HTML in public/capital-and-innovation/.
-          const htmlPages = ['', '/conference', '/sponsorship'];
+          // Every Capital & Innovation page is hand-built HTML in public/capital-and-innovation/.
+          const htmlPages = ['', '/conference', '/sponsorship', '/lp-seminars'];
           return {
             beforeFiles: [
               ...htmlPages.map((path) => ({
@@ -45,11 +45,6 @@ const nextConfig: NextConfig = {
                 has: host,
                 destination: `/capital-and-innovation${path}/index.html`,
               })),
-              {
-                source: '/lp-seminars',
-                has: host,
-                destination: '/capital-and-innovation/lp-seminars',
-              },
             ],
           };
         },
