@@ -142,7 +142,7 @@ function BlockBody({ b }: { b: Exclude<Block, { type: 'home' }> }) {
               return (
                 <li key={it.title} id={it.id} className={styles.card}>
                   {it.href ? (
-                    <a className={styles.cardLink} href={it.href} {...(/^https?:\/\//.test(it.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    <a className={styles.cardLink} href={it.href}>
                       {inner}
                     </a>
                   ) : (

@@ -199,7 +199,7 @@ export const menus: MegaMenu[] = [
       {
         title: 'Insights',
         items: [
-          { label: 'Stanford AI & Investment Series', href: '/capital-and-innovation' },
+          { label: 'Stanford AI & Investment Series', href: '/insights/stanford-ai-investment-series' },
           { label: 'Keynotes and conferences', href: '/insights#keynotes' },
           { label: 'Fundraising 2025 survey', href: '/insights/research/fundraising-2025' },
           { label: 'Podcasts and lectures', href: '/insights#podcasts-lectures' },

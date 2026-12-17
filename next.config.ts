@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
   ...(isStatic
     ? {}
     : {
+        async redirects() {
+          return [
+            {
+              source:
+                '/:path((?!capital-and-innovation|conference|sponsorship|lp-seminars|_next|favicon|icon|apple-icon|robots\\.txt|sitemap\\.xml|.*\\.[a-z0-9]+$).+)',
+              has: [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }],
+              destination: 'https://www.aix2.ai/:path',
+              permanent: false,
+            },
+          ];
+        },
         async rewrites() {
           const host = [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }];
           const htmlPages = ['/conference', '/sponsorship'];
