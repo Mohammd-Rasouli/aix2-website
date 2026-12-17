@@ -15,16 +15,30 @@ const nextConfig: NextConfig = {
   ...(isStatic ? { output: 'export' as const, trailingSlash: true, images: { unoptimized: true } } : {}),
   // capitalandinnovation.aix2.ai shows the /capital-and-innovation page at its root. The domain must also
   // be added to the hosting project (Vercel > Domains) with a DNS record. Rewrites do not apply to a static export.
+  // The conference and sponsorship pages are hand-built HTML files in public/capital-and-innovation/*/index.html.
   ...(isStatic
     ? {}
     : {
         async rewrites() {
+          const host = [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }];
+          const htmlPages = ['/conference', '/sponsorship'];
           return {
-            beforeFiles: ['', '/conference', '/sponsorship', '/lp-seminars'].map((path) => ({
-              source: path || '/',
-              has: [{ type: 'host' as const, value: 'capitalandinnovation.aix2.ai' }],
-              destination: `/capital-and-innovation${path}`,
-            })),
+            beforeFiles: [
+              ...htmlPages.map((path) => ({
+                source: `/capital-and-innovation${path}`,
+                destination: `/capital-and-innovation${path}/index.html`,
+              })),
+              ...htmlPages.map((path) => ({
+                source: path,
+                has: host,
+                destination: `/capital-and-innovation${path}/index.html`,
+              })),
+              ...['', '/lp-seminars'].map((path) => ({
+                source: path || '/',
+                has: host,
+                destination: `/capital-and-innovation${path}`,
+              })),
+            ],
           };
         },
       }),
