@@ -24,4 +24,3 @@ export { essayAiPlatforms } from './insights-essay';
 export { guideChatgptVsVertical } from './insights-guide';
 export { goalPages } from './goals';
 export { consultancy } from './consultancy';
-export { ciSeminars } from './ciSeminars';
