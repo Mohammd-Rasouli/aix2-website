@@ -191,22 +191,8 @@ export const menus: MegaMenu[] = [
     ],
   },
   { id: 'proof', label: 'Customers', href: '/proof', columns: [] },
-  {
-    id: 'insights',
-    label: 'Insights',
-    href: '/insights',
-    columns: [
-      {
-        title: 'Insights',
-        items: [
-          { label: 'Stanford AI & Investment Series', href: '/insights/stanford-ai-investment-series' },
-          { label: 'Keynotes and conferences', href: '/insights#keynotes' },
-          { label: 'Fundraising 2025 survey', href: '/insights/research/fundraising-2025' },
-          { label: 'Podcasts and lectures', href: '/insights#podcasts-lectures' },
-        ],
-      },
-    ],
-  },
+  // Moh (2026-12-17): Insights opens the Capital & Innovation site directly, with no menu under it.
+  { id: 'insights', label: 'Insights', href: 'https://capitalandinnovation.aix2.ai/', columns: [] },
 ];
 
 /** Footer, verbatim from LC (Start: footer). Disclaimer O-04, line O-05. */
