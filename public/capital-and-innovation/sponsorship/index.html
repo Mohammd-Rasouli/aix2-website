@@ -108,21 +108,11 @@ p{text-wrap:pretty}a{color:inherit}
 .plan dd{order:-1;grid-row:span 2;font:500 clamp(44px,4.2vw,60px)/.9 var(--serif);letter-spacing:-.03em}
 .plan dt{font-weight:600;line-height:1.35}.plan p{grid-column:2;font-size:16px;line-height:1.42;color:#3d525d;margin-top:4px}.plan .bar{margin:8px 0 8px}
 @media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}
-.guests{border-top:1px solid #a9c2ca;padding:26px 0 32px}
-.guests h3{font:600 18px/1.3 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;margin-bottom:6px}
-.guests>p{font-size:16px;line-height:1.42;color:#3d525d;max-width:46em}
-.guests ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px clamp(16px,2vw,24px);margin-top:16px}
-.guests li{background:#fff;border-radius:6px;padding:20px 22px 22px}
-.guests li h4{margin:0;font:500 22px/1.2 var(--serif)}
-.guests li p{margin-top:10px;font-size:16px;line-height:1.4;color:#465a64}
-.guests li b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
-.guests li small{display:block;margin-top:8px;font-size:14px;color:#6b7e87}
-@media(max-width:1000px){.guests ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.guests ul{grid-template-columns:minmax(0,1fr)}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,5vw,80px);border-top:1px solid #a9c2ca;padding-top:28px;align-items:start}
 .split h3{font:600 18px/1.3 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;margin-bottom:14px}
 .types li{display:grid;grid-template-columns:minmax(0,15.2em) minmax(0,1fr);gap:14px;align-items:center;font-size:16px;line-height:1.25;padding:11px 0}
 .types i{display:flex;align-items:center;gap:9px;font-style:normal;font-weight:600}
-.types i::before{content:"";height:14px;width:calc((100% - 34px)*var(--v)/12);background:#1f7186;border-radius:0 4px 4px 0}
+.types i::before{content:"";height:14px;width:calc((100% - 34px)*var(--v)/var(--max,12));background:#1f7186;border-radius:0 4px 4px 0}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 .names li{font:500 19px/1.2 var(--serif);padding:10px 0;border-top:1px solid #a9c2ca}
 .split .go{display:inline-block;margin-top:18px;font-weight:600;padding:8px 0;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--tile)}
@@ -134,7 +124,7 @@ p{text-wrap:pretty}a{color:inherit}
 <h2>Who your firm will meet</h2>
 <p class="lead">Top LP allocators, GP fund managers, pre-IPO company executives, AI leaders and government policy makers on investment and innovation. We are still inviting pre-IPO executives, AI researchers and policy makers to speak.</p>
 <dl class="facts">
-<div><dt>people confirmed so far</dt><dd>40</dd><p>38 speaking and 2 attending, as of December 19, 2026: 33 LPs, 2 corporate executives, 3 AI leaders and 2 government speakers</p></div>
+<div><dt>people confirmed so far</dt><dd>40</dd><p>38 speaking and 2 attending, as of December 19, 2026: 33 LPs, 2 government speakers, 2 corporate executives and 3 AI leaders</p></div>
 <div><dt>countries represented</dt><dd>13</dd><p>Across 39 institutions</p></div>
 <div><dt>in published assets at their institutions</dt><dd>$1T+</dd><p>Latest published figures for 7 of the 39 institutions, including some where a speaker formerly served. Advisers are counted at the assets they manage or advise.</p></div>
 <div><dt>average generation of the family offices</dt><dd>5th</dd><p>For the four single-family offices whose history is public</p></div>
@@ -143,21 +133,12 @@ p{text-wrap:pretty}a{color:inherit}
 <div><dt>speakers planned</dt><dd>60</dd><p><span class="bar" role="img" aria-label="38 of 60 speakers confirmed"><i></i></span>38 confirmed</p></div>
 <div><dt>attendees planned</dt><dd>300</dd><p>At the main conference, by invitation. Sponsors and paying guests will take no more than 40% of the places. Satellite events are open to the Bay Area and Stanford community.</p></div>
 </dl>
-<div class="guests"><h3>Attending, not speaking</h3>
-<p>Alongside the speakers, senior allocators are joining as guests. Two are confirmed so far.</p>
-<ul>
-<li><h4>Michael Barry</h4><p><b>Johns Hopkins University Endowment</b>Chief Investment Officer<small>Baltimore, MD, USA</small></p></li>
-<li><h4>Justin Young</h4><p><b>Multilateral Endowment Management Company (MEMCO)</b>Director of Investments, Hedge Funds<small>Edmond, OK, USA</small></p></li>
-</ul></div>
 <div class="split">
-<div class="types"><h3>40 people confirmed, by type of institution</h3><ul>
-<li>Family offices and private groups<i style="--v:13">13</i></li>
-<li>Endowments and foundations<i style="--v:11">11</i></li>
-<li>Asset managers and advisers<i style="--v:5">5</i></li>
-<li>Sovereign and public institutions<i style="--v:4">4</i></li>
-<li>Pension funds<i style="--v:2">2</i></li>
-<li>AI and pre-IPO companies<i style="--v:4">4</i></li>
-<li>Universities and research<i style="--v:1">1</i></li>
+<div class="types"><h3>40 people confirmed, by category</h3><ul style="--max:33">
+<li>LP speakers and attendees<i style="--v:33">33</i></li>
+<li>Government speakers<i style="--v:2">2</i></li>
+<li>Corporate executives<i style="--v:2">2</i></li>
+<li>AI leaders<i style="--v:3">3</i></li>
 </ul></div>
 <div><h3>Among the institutions represented</h3><ul class="names">
 <li>StepStone Group</li><li>Google Cloud</li>
