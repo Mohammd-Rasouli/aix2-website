@@ -69,7 +69,7 @@ export const showcase = {
   },
   chapters: {
     ai: { name: 'Stanford AI & Investment Series', line: 'Founders, venture investors and allocators on AI and investment' },
-    lp: { name: 'Stanford LP Seminar · Fall 2026', line: 'Curated conversations on the Stanford campus, under the Chatham House Rule' },
+    lp: { name: 'Stanford LP Seminar · Fall 2026', line: 'Curated conversations at Stanford, under the Chatham House Rule' },
   },
   session: 'Session',
   lpSession: 'LP Seminar session',

@@ -57,7 +57,7 @@ export const series: PageContent = {
       dependsOn: 'OQ-03',
       facts: ['S-06', 'INS-37'],
       paragraphs: [
-        'Stanford LP Seminar Series: eleven sessions in the Fall 2026 season, September 10 to November 9, 2026, on the Stanford campus, under the Chatham House Rule.',
+        'Stanford LP Seminar Series: eleven sessions in the Fall 2026 season, September 10 to November 9, 2026, at Stanford, under the Chatham House Rule.',
         'Each session is a curated conversation on how leading LPs and allocators evaluate managers, build portfolios and make investment decisions. Six allocators speak at most sessions; two sessions have five.',
       ],
     },
