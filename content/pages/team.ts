@@ -58,7 +58,7 @@ export const team: PageContent = {
       items: [
         { title: 'McKinsey & Company' },
         { title: 'Microsoft' },
-        { title: 'Stanford University' },
+        { title: 'Stanford' },
         { title: '[Google · Uber · MIT, once confirmed]', dependsOn: 'OQ-07' },
       ],
     },
