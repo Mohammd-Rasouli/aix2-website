@@ -764,7 +764,7 @@ export const capital = {
   },
   team: ['[Name] · [Role at AIx2] · Ex-[Company] · [Degree or teaching role]', '[Name] · [Role at AIx2] · Ex-[Company] · [Degree or teaching role]'],
   teamDependsOn: 'OQ-06',
-  affiliations: 'Prior affiliations of AIx2 team members: McKinsey & Company · Microsoft · Stanford University',
+  affiliations: 'Prior affiliations of AIx2 team members: McKinsey & Company · Microsoft · Stanford',
   affiliationsPending: 'Google · Uber · MIT, once confirmed',
   affiliationsDependsOn: 'OQ-07',
   teamLink: { label: 'Meet the team', href: '/company/team' },
