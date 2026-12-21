@@ -53,11 +53,11 @@ export const series: PageContent = {
       id: 'fall-2026',
       name: 'Fall 2026 LP Seminar',
       what: 'The autumn 2026 season at Stanford',
-      title: 'Stanford LP Seminar Series, Fall 2026',
+      title: 'LP Seminar Series, Fall 2026',
       dependsOn: 'OQ-03',
       facts: ['S-06', 'INS-37'],
       paragraphs: [
-        'Stanford LP Seminar Series: eleven sessions in the Fall 2026 season, September 10 to November 9, 2026, at Stanford, under the Chatham House Rule.',
+        'LP Seminar Series: eleven sessions in the Fall 2026 season, September 10 to November 9, 2026, at Stanford, under the Chatham House Rule.',
         'Each session is a curated conversation on how leading LPs and allocators evaluate managers, build portfolios and make investment decisions. Six allocators speak at most sessions; two sessions have five.',
       ],
     },
@@ -102,7 +102,7 @@ export const series: PageContent = {
       name: 'Short clips',
       what: 'Short cuts from the full sessions, by theme',
       title: 'Short clips on the channel',
-      body: 'Eighteen clips of 45 seconds to 4 minutes, each cut from a full session and tagged Insights from the Stanford LP Seminar. The themes:',
+      body: 'Eighteen clips of 45 seconds to 4 minutes, each cut from a full session and tagged Insights from the LP Seminar. The themes:',
       facts: ['INS-38', 'INS-39'],
       style: 'bullet',
       items: [

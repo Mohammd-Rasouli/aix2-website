@@ -76,7 +76,7 @@ export const insights: PageContent = {
       body: 'SuperReturn and other investor conferences, with the venue where a public page gives one.',
       facts: ['S-04', 'S-06', 'USR-02', 'T-01', 'T-02', 'T-03', 'T-04', 'T-05', 'T-06', 'T-07', 'T-08', 'T-09', 'T-10', 'T-11', 'T-12', 'T-13', 'T-14', 'T-15', 'T-16', 'T-17', 'T-18', 'T-19', 'T-20', 'INS-40'],
       items: [
-        { when: '2026', title: 'Stanford LP Seminar, Fall 2026 · eleven sessions at Stanford' },
+        { when: '2026', title: 'LP Seminar, Fall 2026 · eleven sessions at Stanford' },
         { when: '2026', title: 'Stanford AI & Investment Series, Session 7 · Stanford' },
         { when: '2026', title: 'Plug and Play Summit: “Your enterprise, as it really runs”, a four-minute talk' },
         { when: '2025', title: 'SuperReturn Africa' },
