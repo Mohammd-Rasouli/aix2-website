@@ -5,7 +5,7 @@
  */
 export const showcase = {
   seo: {
-    title: 'AIx2 · Stanford AI & Investment Series and Stanford LP Seminar',
+    title: 'AIx2 · Stanford AI & Investment Series and LP Seminar',
     description:
       'Sessions at Stanford with the people who allocate capital: chief investment officers of foundations, endowments, pensions and family offices, and the investors they back. Every guest, every session, with recordings.',
   },
@@ -17,7 +17,7 @@ export const showcase = {
       'Chief investment officers of foundations, endowments, pensions and family offices, and the investors they back, on how AI changes the way capital is allocated. Co-hosted and moderated by AIx2.',
     actions: [
       { label: 'Watch on YouTube', href: 'https://www.youtube.com/@DrMohammadRasouli', variant: 'primary' as const },
-      { label: 'Stanford LP Seminar page', href: 'https://lpseminar.stanford.edu/', variant: 'secondary' as const },
+      { label: 'LP Seminar page', href: 'https://lpseminar.stanford.edu/', variant: 'secondary' as const },
     ],
   },
   hostsLabel: 'Co-hosted by',
@@ -69,7 +69,7 @@ export const showcase = {
   },
   chapters: {
     ai: { name: 'Stanford AI & Investment Series', line: 'Founders, venture investors and allocators on AI and investment' },
-    lp: { name: 'Stanford LP Seminar · Fall 2026', line: 'Curated conversations at Stanford, under the Chatham House Rule' },
+    lp: { name: 'LP Seminar · Fall 2026', line: 'Curated conversations at Stanford, under the Chatham House Rule' },
   },
   session: 'Session',
   lpSession: 'LP Seminar session',
