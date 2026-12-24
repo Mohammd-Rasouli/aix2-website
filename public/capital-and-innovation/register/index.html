@@ -37,6 +37,7 @@ p{text-wrap:pretty}a{color:inherit}
 .top nav{display:flex;gap:26px}.top nav a{font-size:16px;font-weight:500;text-decoration:none;padding:12px 0;white-space:nowrap}
 .top nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--tile)}
 .top .btn{min-height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
+.top .btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.top .btn.line:hover{background:#e3eff3}.top .btn{white-space:nowrap;flex:none}@media(min-width:421px){.top .btn+.btn{margin-left:-14px}}
 @media(max-width:1000px){.top nav{display:none}}
 @media(max-width:560px){.mark span{display:none}}
 
@@ -65,7 +66,7 @@ p{text-wrap:pretty}a{color:inherit}
 .pass .how{margin-top:14px;font-size:16px;line-height:1.45;color:var(--soft)}.full .how{color:#c3d9e2}
 .full :focus-visible{outline-color:#8fd0f2}
 .hero .scarce{margin-top:26px;font-size:20px;font-weight:600}
-.room{margin-top:26px;font-size:18px;max-width:70ch}
+.only{white-space:nowrap}@media(max-width:520px){.dash{display:none}.only{display:block}}
 @media(max-width:860px){.passes{grid-template-columns:minmax(0,1fr)}}
 
 #how{background:var(--sky)}
@@ -89,7 +90,8 @@ p{text-wrap:pretty}a{color:inherit}
 <body>
 <header class="top"><div class="in">
 <a class="mark" href="/conference"><img src="/capital-and-innovation/assets/logo-ci.png" alt="" width="44" height="44"><span>Capital &amp; Innovation</span></a>
-<nav aria-label="Main"><a href="#passes">Passes</a><a href="#how">How to register</a><a href="#questions">Questions</a><a href="/conference">Conference</a><a href="/sponsorship">Sponsor</a></nav>
+<nav aria-label="Main"><a href="#passes">Passes</a><a href="#how">How to register</a><a href="#questions">Questions</a><a href="/conference">Conference</a></nav>
+<a class="btn line" href="/sponsorship">Sponsor</a>
 <a class="btn" href="#passes">Choose a pass</a>
 </div></header>
 
@@ -105,12 +107,12 @@ p{text-wrap:pretty}a{color:inherit}
 <h2>Two ways to attend</h2>
 <p class="lead">Join us for all three days, or for the satellite events before and after the conference.</p>
 <div class="passes">
-<article class="pass full"><h3>Conference Pass</h3><p class="days">March 31, April 1 and April 2</p>
+<article class="pass full"><h3>Conference Pass<span class="dash">&nbsp;-</span> <span class="only">Only 200 Seats</span></h3><p class="days">March 31, April 1 and April 2</p>
 <p class="price"><strong data-early="$1,995" data-final="$2,495">$1,995</strong><span data-early="early price" data-final="final price">early price</span></p>
 <p class="next" data-next>$2,495 from February 6</p>
 <ul><li>Every session of the main conference on April 1</li><li>Breakfast, lunch and the closing reception on April 1</li><li>Satellite events on March 31 and April 2</li></ul>
 <a class="btn" data-pay-early="https://buy.stripe.com/8x26oJaVH6tngpAcuM3Nm00" data-pay-final="https://buy.stripe.com/3cI4gB0h31938X8gL23Nm01" href="https://buy.stripe.com/8x26oJaVH6tngpAcuM3Nm00">Buy a Conference Pass</a>
-<p class="how">Only 200 passes are for sale. You pay on a secure Stripe page.</p></article>
+<p class="how">You pay on a secure Stripe page.</p></article>
 <article class="pass"><h3>Satellite Event Pass</h3><p class="days">March 31 and April 2</p>
 <p class="price"><strong data-early="$199" data-final="$250">$199</strong><span data-early="early price" data-final="final price">early price</span></p>
 <p class="next" data-next>$250 from February 6</p>
@@ -118,7 +120,6 @@ p{text-wrap:pretty}a{color:inherit}
 <a class="btn line" data-pay-early="https://buy.stripe.com/9B6fZjaVHaJD3COfGY3Nm02" data-pay-final="https://buy.stripe.com/28EbJ34xjcRL0qC3Yg3Nm03" href="https://buy.stripe.com/9B6fZjaVHaJD3COfGY3Nm02">Buy a Satellite Event Pass</a>
 <p class="how">You pay on a secure Stripe page.</p></article>
 </div>
-<p class="room"><strong>Only 200 Conference Passes are for sale.</strong> The room seats about 300 people, and the other places go to speakers and invited guests. When the 200 passes are sold, sales close.</p>
 </div></section>
 
 <section class="band" id="how"><div class="in two">
