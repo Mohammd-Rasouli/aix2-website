@@ -120,10 +120,10 @@ p{text-wrap:pretty}a{color:inherit}
 </div></section>
 
 <section class="band" id="how"><div class="in two">
-<div><h2>How to register</h2><p class="lead">The form takes about two minutes and opens in Google Forms. No Google account is needed.</p></div>
+<div><h2>How to register</h2><p class="lead">You can buy a Satellite Event Pass online right away. For a Conference Pass, start with a short application.</p></div>
 <ol class="steps">
-<li><h3>Send the form</h3><p>Tell us your name, organization and the pass you would like.</p></li>
-<li><h3>Receive your payment link</h3><p>We review Conference Pass applications first, to keep a balanced room of investors, company leaders, researchers and policy makers. We then email you a secure link to pay by card.</p></li>
+<li><h3>Apply for a Conference Pass</h3><p>Tell us your name and organization. The form takes about two minutes and opens in Google Forms. No Google account is needed.</p></li>
+<li><h3>Receive your payment link</h3><p>We review each application to keep a balanced room of investors, company leaders, researchers and policy makers. Once you are approved, we email you a secure Stripe payment link.</p></li>
 <li><h3>Get your confirmation</h3><p>Your place is confirmed once payment is complete. We send the program and event details before March 31.</p></li>
 </ol>
 </div></section>
@@ -154,9 +154,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:10px 0;text
 
 <script>
 (function(){
-/* Settings. Paste the Stripe payment links for the Satellite Event Pass here. While a link is empty, the button opens the form.
+/* Settings. Stripe payment links for the Satellite Event Pass. If a link is emptied, the button opens the form instead.
    The Conference Pass link is not listed: it is emailed only to approved applicants. */
-var SATELLITE_PAY={early:'',final:''};
+var SATELLITE_PAY={early:'https://buy.stripe.com/9B6fZjaVHaJD3COfGY3Nm02',final:'https://buy.stripe.com/28EbJ34xjcRL0qC3Yg3Nm03'};
 var EARLY_ENDS=Date.parse('2027-02-06T00:00:00-08:00'); /* midnight in California at the end of February 5 */
 var ms=EARLY_ENDS-Date.now(),phase=ms>0?'early':'final';
 if(phase==='early'){
@@ -170,7 +170,7 @@ if(phase==='early'){
 var pay=SATELLITE_PAY[phase];
 if(pay){
   var b=document.getElementById('sat');b.href=pay;b.textContent='Buy a Satellite Event Pass';
-  document.getElementById('sat-how').textContent='Pay by card on a secure Stripe page.';
+  document.getElementById('sat-how').textContent='You pay on a secure Stripe page and your place is confirmed right away.';
 }
 })();
 </script>
