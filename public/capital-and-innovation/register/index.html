@@ -64,6 +64,7 @@ p{text-wrap:pretty}a{color:inherit}
 .pass .btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.pass .btn.line:hover{background:var(--sky)}
 .pass .how{margin-top:14px;font-size:16px;line-height:1.45;color:var(--soft)}.full .how{color:#c3d9e2}
 .full :focus-visible{outline-color:#8fd0f2}
+.hero .scarce{margin-top:26px;font-size:20px;font-weight:600}
 .room{margin-top:26px;font-size:18px;max-width:70ch}
 @media(max-width:860px){.passes{grid-template-columns:minmax(0,1fr)}}
 
@@ -96,6 +97,7 @@ p{text-wrap:pretty}a{color:inherit}
 <section class="hero"><div class="in">
 <h1>Register for the<br>Capital &amp; Innovation<br>Conference</h1>
 <p class="theme">April 1, 2027 in Stanford, California, with satellite events on March 31 and April 2</p>
+<p class="scarce">Only 200 Conference Passes for sale</p>
 <p class="clock" id="clock"><b>Early prices end February 5, 2027</b><span id="left">Final prices apply from February 6.</span></p>
 </div></section>
 
@@ -107,23 +109,23 @@ p{text-wrap:pretty}a{color:inherit}
 <p class="price"><strong data-early="$1,995" data-final="$2,495">$1,995</strong><span data-early="early price" data-final="final price">early price</span></p>
 <p class="next" data-next>$2,495 from February 6</p>
 <ul><li>Every session of the main conference on April 1</li><li>Breakfast, lunch and the closing reception on April 1</li><li>Satellite events on March 31 and April 2</li></ul>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfnlB27SOzRJ9bpShnFgkhImAl_L0CAXYVZxRPwJJtTw5QqmA/viewform?usp=pp_url&amp;entry.1030186102=Buying+a+Conference+Pass" target="_blank" rel="noopener">Apply for a Conference Pass</a>
-<p class="how">You pay only after we approve your application.</p></article>
+<a class="btn" data-pay-early="https://buy.stripe.com/8x26oJaVH6tngpAcuM3Nm00" data-pay-final="https://buy.stripe.com/3cI4gB0h31938X8gL23Nm01" href="https://buy.stripe.com/8x26oJaVH6tngpAcuM3Nm00">Buy a Conference Pass</a>
+<p class="how">Only 200 passes are for sale. You pay on a secure Stripe page.</p></article>
 <article class="pass"><h3>Satellite Event Pass</h3><p class="days">March 31 and April 2</p>
 <p class="price"><strong data-early="$199" data-final="$250">$199</strong><span data-early="early price" data-final="final price">early price</span></p>
 <p class="next" data-next>$250 from February 6</p>
 <ul><li>Satellite events on both days, hosted by speakers, guests and sponsors</li><li>The list of events by email as soon as it is announced</li><li>The main conference on April 1 is not included</li></ul>
-<a class="btn line" id="sat" href="https://docs.google.com/forms/d/e/1FAIpQLSfnlB27SOzRJ9bpShnFgkhImAl_L0CAXYVZxRPwJJtTw5QqmA/viewform?usp=pp_url&amp;entry.1030186102=Buying+a+Satellite+Event+Pass" target="_blank" rel="noopener">Request a Satellite Event Pass</a>
-<p class="how" id="sat-how">Send the short form and we will email you a payment link.</p></article>
+<a class="btn line" data-pay-early="https://buy.stripe.com/9B6fZjaVHaJD3COfGY3Nm02" data-pay-final="https://buy.stripe.com/28EbJ34xjcRL0qC3Yg3Nm03" href="https://buy.stripe.com/9B6fZjaVHaJD3COfGY3Nm02">Buy a Satellite Event Pass</a>
+<p class="how">You pay on a secure Stripe page.</p></article>
 </div>
-<p class="room"><strong>Space is limited.</strong> The conference room seats about 300 people, including speakers. We review applications in the order we receive them.</p>
+<p class="room"><strong>Only 200 Conference Passes are for sale.</strong> The room seats about 300 people, and the other places go to speakers and invited guests. When the 200 passes are sold, sales close.</p>
 </div></section>
 
 <section class="band" id="how"><div class="in two">
-<div><h2>How to register</h2><p class="lead">You can buy a Satellite Event Pass online right away. For a Conference Pass, start with a short application.</p></div>
+<div><h2>How to register</h2><p class="lead">Both passes are sold online, and it takes a few minutes.</p></div>
 <ol class="steps">
-<li><h3>Apply for a Conference Pass</h3><p>Tell us your name and organization. The form takes about two minutes and opens in Google Forms. No Google account is needed.</p></li>
-<li><h3>Receive your payment link</h3><p>We review each application to keep a balanced room of investors, company leaders, researchers and policy makers. Once you are approved, we email you a secure Stripe payment link.</p></li>
+<li><h3>Choose your pass</h3><p>The Conference Pass covers all three days. The Satellite Event Pass covers March 31 and April 2.</p></li>
+<li><h3>Pay online</h3><p>Enter your name and payment details on a secure Stripe page. One pass is for one person.</p></li>
 <li><h3>Get your confirmation</h3><p>Your place is confirmed once payment is complete. We send the program and event details before March 31.</p></li>
 </ol>
 </div></section>
@@ -136,7 +138,7 @@ p{text-wrap:pretty}a{color:inherit}
 <details><summary>I am speaking, or I was invited. Do I need a pass?</summary><p>Speakers do not need to buy a pass. If you received a personal invitation, follow the instructions in it.</p></details>
 <details><summary>What if I can no longer come?</summary><p>You can get a full refund until February 26, 2027. After that, you can transfer your pass to a colleague until March 30.</p></details>
 <details><summary>What if you cancel or cannot give me a place?</summary><p>We refund your pass in full.</p></details>
-<details><summary>Can my company receive an invoice?</summary><p>Yes. Ask for one in the message field of the form.</p></details>
+<details><summary>Can my company receive an invoice?</summary><p>Yes. Email <a href="mailto:mrasouli@aix2.ai">mrasouli@aix2.ai</a> before you pay.</p></details>
 </div>
 </div></section>
 
@@ -154,9 +156,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:10px 0;text
 
 <script>
 (function(){
-/* Settings. Stripe payment links for the Satellite Event Pass. If a link is emptied, the button opens the form instead.
-   The Conference Pass link is not listed: it is emailed only to approved applicants. */
-var SATELLITE_PAY={early:'https://buy.stripe.com/9B6fZjaVHaJD3COfGY3Nm02',final:'https://buy.stripe.com/28EbJ34xjcRL0qC3Yg3Nm03'};
 var EARLY_ENDS=Date.parse('2027-02-06T00:00:00-08:00'); /* midnight in California at the end of February 5 */
 var ms=EARLY_ENDS-Date.now(),phase=ms>0?'early':'final';
 if(phase==='early'){
@@ -167,11 +166,7 @@ if(phase==='early'){
   document.querySelectorAll('[data-final]').forEach(function(e){e.textContent=e.dataset.final});
   document.querySelectorAll('[data-next]').forEach(function(e){e.hidden=true});
 }
-var pay=SATELLITE_PAY[phase];
-if(pay){
-  var b=document.getElementById('sat');b.href=pay;b.textContent='Buy a Satellite Event Pass';
-  document.getElementById('sat-how').textContent='You pay on a secure Stripe page and your place is confirmed right away.';
-}
+document.querySelectorAll('[data-pay-final]').forEach(function(e){e.href=phase==='early'?e.dataset.payEarly:e.dataset.payFinal});
 })();
 </script>
 <a href="https://www.aix2.ai" aria-label="Go to the AIx2 home page" style="position:fixed;left:20px;bottom:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#0b2c37;color:#fff;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(11,44,55,.28);border:1px solid rgba(255,255,255,.18)"><span aria-hidden="true">&larr;</span> AIx2 home</a>
