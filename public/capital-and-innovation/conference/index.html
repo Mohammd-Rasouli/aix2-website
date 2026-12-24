@@ -174,6 +174,8 @@ summary:focus-visible{outline:2px solid #1f7186;outline-offset:4px}
 <div><p>They come from organizations in the United States, Canada, Mexico, Brazil, Barbados, Switzerland, Italy, Belgium, Luxembourg, Germany, Finland, Sweden, Poland, Egypt, the United Arab Emirates, India and Singapore.</p>
 <p>Assets are the latest published figures for 7 of the 47 institutions, including some where speakers formerly served. Advisers are counted at the assets they manage or advise, as each reports them. The generation average covers the four single-family offices whose history is public.</p></div>
 </div>
+</div></section>
+<section class="band fold" id="speaker-list"><details class="sec"><summary><span class="sin">Speakers</span></summary><div class="in">
 <h3 class="grp mod">Organizer and Moderator</h3>
 <ul class="roster mod">
 <li><img class="ph" src="/capital-and-innovation/assets/speakers/mohammad-rasouli.jpg" alt="" width="400" height="400" loading="lazy"><h3>Dr. Mohammad Rasouli</h3><p>CEO, <span class="nw">AIx2, Enterprise AI Transformation</span><small class="loc">Menlo Park, California</small></p></li>
@@ -239,7 +241,7 @@ summary:focus-visible{outline:2px solid #1f7186;outline-offset:4px}
 <li><img class="ph" src="/capital-and-innovation/assets/speakers/vijay-ganesh.jpg" alt="" width="400" height="400" loading="lazy"><h3>Vijay Ganesh</h3><p><b>Georgia Tech</b>Professor of Computer Science<small class="loc">Atlanta, GA, USA</small></p></li>
 </ul></details>
 <div class="more"><p>We are still inviting allocators, pre-IPO executives, AI researchers and government policy makers on investment and innovation to speak and attend. Seats are limited.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfnlB27SOzRJ9bpShnFgkhImAl_L0CAXYVZxRPwJJtTw5QqmA/viewform" target="_blank" rel="noopener">Request an invitation</a></div>
-</div></section>
+</div></details></section>
 
 <style>
 #media{background:var(--deep);color:#fff;padding-top:clamp(48px,5.4vw,80px);padding-bottom:clamp(48px,5.4vw,80px)}
@@ -373,10 +375,39 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:10px 0;text
 <nav aria-label="Footer"><a href="https://www.aix2.ai" target="_blank" rel="noopener">AIx2</a><a href="https://www.linkedin.com/in/mohammadrasouli/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></nav></div></footer>
 
 <a href="https://www.aix2.ai" aria-label="Go to the AIx2 home page" style="position:fixed;left:20px;bottom:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#0b2c37;color:#fff;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(11,44,55,.28);border:1px solid rgba(255,255,255,.18)"><span aria-hidden="true">&larr;</span> AIx2 home</a>
+<style>
+/* main tabs alternate dark and white */
+#speakers{padding-bottom:clamp(36px,4vw,56px)}
+#speaker-list{background:#fff}
+#speaker-list .grp.mod{margin-top:8px}
+#contact{background:var(--sky)}
+#program.fold{background:var(--deep);color:#fff;border-top-color:#3f626f}
+#program .sec>summary::after{color:#8fd0f2}
+#program summary:focus-visible,#program :focus-visible{outline-color:#8fd0f2}
+#program h2{color:#fff}#program .lead{color:#c3d9e2}#program .later{color:#fff}
+#program .days li{border-color:#4f7482}
+#program .days small,#program .days p{color:#c3d9e2}
+#program .days .main{background:#fff;border-color:#fff;color:var(--ink)}
+#program .days .main small,#program .days .main p{color:var(--soft)}
+#program .host{border-top-color:#9cc6d2}#program .host p{color:#dbe8ee}
+#watch.fold{background:#fff;color:var(--ink);border-top-color:var(--line)}
+#watch .sec>summary::after{color:#1f7186}
+#watch summary:focus-visible,#watch :focus-visible{outline-color:#1f7186}
+#watch h2{color:var(--ink)}#watch .lead{color:var(--soft)}
+#watch .sofar{border-top-color:var(--line)}
+#watch .big dt{color:var(--soft)}
+#watch .rest>div{border-color:var(--line)}
+#watch .links a{border-color:var(--line);color:var(--ink)}
+#watch .links a:hover{background:var(--sky);border-color:#9cc6d2}
+#watch .links p{color:var(--soft)}
+#watch .links .yt{background:var(--deep);color:#fff;border-color:var(--deep)}
+#watch .links .yt p{color:#c3d9e2}
+#watch .links .yt:hover{background:#123f4d;border-color:#123f4d}
+</style>
 <script>
 (function(){
 function openFor(h){if(!h||h.length<2)return;var t=document.getElementById(decodeURIComponent(h.slice(1)));if(!t)return;
-var d=t.querySelector('details.sec');if(d)d.open=true;for(var p=t.closest('details');p;p=p.parentElement&&p.parentElement.closest('details'))p.open=true;}
+var d=t.querySelector('details.sec');if(d)d.open=true;if(t.id==='speakers'){var sl=document.querySelector('#speaker-list details.sec');if(sl)sl.open=true;}for(var p=t.closest('details');p;p=p.parentElement&&p.parentElement.closest('details'))p.open=true;}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openFor(a.getAttribute('href'));});
 document.querySelectorAll('details.sec,details.grpd').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)return;var c=d.classList.contains('sec')?'details.sec':'details.grpd';document.querySelectorAll(c).forEach(function(o){if(o!==d)o.open=false;});});});
 window.addEventListener('hashchange',function(){openFor(location.hash);});openFor(location.hash);
