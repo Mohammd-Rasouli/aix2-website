@@ -31,7 +31,8 @@ p{text-wrap:pretty}a{color:inherit}
 
 .hero{background:#0a2832 url(/capital-and-innovation/assets/wave.jpg) right center/cover no-repeat;color:#fff;padding:clamp(48px,6vw,92px) max(5vw,20px);position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a2832f2 38%,#0a283266 72%,#0a283200)}
-.hero .in{position:relative}
+.hero .in{position:relative;display:grid;gap:36px clamp(36px,4vw,56px);align-items:center}
+@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.hero .in h1{font-size:clamp(42px,4.5vw,64px)}}
 .hero h1{font-size:clamp(42px,5.2vw,76px);line-height:.98;letter-spacing:-.028em}
 .hero .theme{font:400 clamp(20px,1.9vw,26px)/1.3 var(--serif);margin-top:22px;max-width:27em}
 .clock{margin-top:30px;font-size:18px;line-height:1.4;padding-left:18px;border-left:3px solid var(--tile);max-width:34em}.clock b{display:block;font:500 clamp(25px,2.2vw,31px)/1.2 var(--serif)}
@@ -75,6 +76,7 @@ p{text-wrap:pretty}a{color:inherit}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="/capital-and-innovation/assets/topbar.css">
+<link rel="stylesheet" href="/capital-and-innovation/assets/video.css">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -86,10 +88,13 @@ p{text-wrap:pretty}a{color:inherit}
 
 <main id="top">
 <section class="hero"><div class="in">
+<div>
 <h1>Register for the<br>Capital &amp; Innovation<br>Conference</h1>
 <p class="theme">April 1, 2027 in Stanford, California, with satellite events on March 31 and April 2</p>
 <p class="scarce">Only 200 Conference Passes for sale</p>
 <p class="clock" id="clock"><b>Early prices end February 5, 2027</b><span id="left">Final prices apply from February 6.</span></p>
+</div>
+<div class="vid" data-video="QKfz23_FCeU" data-title="Capital &amp; Innovation Conference video"><a href="https://youtu.be/QKfz23_FCeU" target="_blank" rel="noopener" aria-label="Play the Capital &amp; Innovation Conference video, 1 minute 44 seconds"><img src="/capital-and-innovation/assets/conference-video.jpg" alt="" width="1280" height="720"><span class="play"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg><span>Play<span class="more"> video, 1:44</span></span></span></a></div>
 </div></section>
 
 <section class="band" id="passes"><div class="in">
@@ -161,5 +166,6 @@ document.querySelectorAll('[data-pay-final]').forEach(function(e){e.href=phase==
 </script>
 <a href="https://www.aix2.ai" aria-label="Go to the AIx2 home page" style="position:fixed;left:20px;bottom:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#0b2c37;color:#fff;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(11,44,55,.28);border:1px solid rgba(255,255,255,.18)"><span aria-hidden="true">&larr;</span> AIx2 home</a>
 <script src="/capital-and-innovation/assets/section-links.js"></script>
+<script src="/capital-and-innovation/assets/video.js"></script>
 </body>
 </html>
